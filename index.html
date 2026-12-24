@@ -1,0 +1,3289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071A14" />
+  <title>CG Youth 21 • Christmas 2026</title>
+
+  <!-- Google Fonts 3-Tier Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM: MIDNIGHT FOREST SANCTUARY, AURORA & WARM CANDLELIGHT
+       ========================================================================== */
+    :root {
+      --abyss-dark: #04100C;
+      --pine-dark: #071A14;
+      --emerald-deep: #0D2B22;
+      --maroon-velvet: #6B1D2A;
+      --berry-warm: #8F2D3B;
+      --gold-classic: #D4AF37;
+      --gold-champagne: #F3DC8A;
+      --gold-bronze: #9E7B1F;
+      --paper-ivory: #FAF3E6;
+      --paper-parchment: #F1E4CD;
+      --ink-espresso: #2B2118;
+      --ink-snowlight: #F7F1E3;
+
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-hand: 'Caveat', 'Segoe Script', cursive;
+
+      --glass-bg: rgba(7, 26, 20, 0.58);
+      --glass-border: rgba(212, 175, 55, 0.32);
+      --shadow-deep: 0 28px 70px rgba(0, 0, 0, 0.62);
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --pointer-x: 50%;
+      --pointer-y: 42%;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      background-color: var(--abyss-dark);
+      color: var(--ink-snowlight);
+      font-family: var(--font-ui);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Midnight Sanctuary Background */
+    .sanctuary-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 95% 65% at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+        radial-gradient(ellipse 75% 55% at 15% 84%, rgba(107, 29, 42, 0.32), transparent 62%),
+        radial-gradient(ellipse 70% 50% at 88% 22%, rgba(20, 92, 68, 0.25), transparent 60%),
+        linear-gradient(180deg, var(--abyss-dark) 0%, var(--pine-dark) 42%, var(--emerald-deep) 78%, #05130E 100%);
+    }
+
+    /* Volumetric Candlelight Glow (follows mouse / pulses on mobile) */
+    .candle-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        circle 420px at var(--pointer-x) var(--pointer-y),
+        rgba(243, 220, 138, 0.14) 0%,
+        rgba(212, 175, 55, 0.055) 38%,
+        transparent 72%
+      );
+      transition: background 0.12s ease-out, opacity 0.8s ease;
+      animation: ambientPulse 6.5s ease-in-out infinite;
+    }
+
+    body.candle-room-lit .candle-ambient {
+      background: radial-gradient(
+        circle 680px at 50% 45%,
+        rgba(243, 220, 138, 0.26) 0%,
+        rgba(212, 175, 55, 0.11) 42%,
+        transparent 78%
+      );
+    }
+
+    @keyframes ambientPulse {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    /* Fullscreen Multi-Layer Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Foreground Burst Canvas (Sparkles, Confetti, Embers) */
+    #burst-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       2. PARALLAX LANDSCAPE & PENDULUM ORNAMENTS (INLINE SVG)
+       ========================================================================== */
+    .landscape-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .parallax-layer {
+      position: absolute;
+      inset: -26px;
+      will-change: transform;
+      transition: transform 0.24s ease-out;
+    }
+
+    .landscape-svg {
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 46vh;
+      min-height: 240px;
+      display: block;
+    }
+
+    .fairy-light {
+      animation: fairyTwinkle 3.2s ease-in-out infinite;
+    }
+    @keyframes fairyTwinkle {
+      0%, 100% { opacity: 0.32; filter: drop-shadow(0 0 2px #F3DC8A); }
+      50% { opacity: 1; filter: drop-shadow(0 0 8px #F3DC8A) drop-shadow(0 0 14px #D4AF37); }
+    }
+
+    .ornaments-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 170px;
+      z-index: 9;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .ornament-swing {
+      transform-origin: top center;
+      animation: pendulumSwing 5.8s ease-in-out infinite;
+    }
+    .ornament-swing.slow { animation-duration: 7.4s; animation-delay: -1.7s; }
+    .ornament-swing.mid { animation-duration: 6.3s; animation-delay: -3.1s; }
+
+    @keyframes pendulumSwing {
+      0%, 100% { transform: rotate(-3.2deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+
+    /* ==========================================================================
+       3. FLOATING MINIMAL HUD (TOP RIGHT)
+       ========================================================================== */
+    .hud-controls {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 70;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hud-btn {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--gold-champagne);
+      font-family: var(--font-ui);
+      font-size: 0.77rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s var(--ease-cinema), border-color 0.25s, background 0.25s;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--gold-classic);
+      background: rgba(13, 43, 34, 0.82);
+      transform: translateY(-1px);
+    }
+
+    .hud-btn:active { transform: scale(0.95); }
+
+    .hud-btn[hidden] { display: none !important; }
+
+    /* Mini Audio Visualizer Bars */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      width: 14px;
+    }
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold-champagne);
+      transition: height 0.2s ease;
+    }
+    .hud-btn.music-on .eq-bar:nth-child(1) { animation: eqBounce 0.9s ease-in-out infinite; }
+    .hud-btn.music-on .eq-bar:nth-child(2) { animation: eqBounce 0.75s ease-in-out 0.15s infinite; }
+    .hud-btn.music-on .eq-bar:nth-child(3) { animation: eqBounce 1.05s ease-in-out 0.3s infinite; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    @media (max-width: 520px) {
+      .hud-label { display: none; }
+      .hud-btn { padding: 0; width: 44px; }
+    }
+
+    /* ==========================================================================
+       4. STAGE MACHINE & SHARED BUTTONS
+       ========================================================================== */
+    .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.75s var(--ease-cinema), transform 0.8s var(--ease-cinema), visibility 0.75s;
+    }
+
+    .stage.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .btn-gold {
+      position: relative;
+      overflow: hidden;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 220, 138, 0.82);
+      background: linear-gradient(135deg, #9E7B1F 0%, #D4AF37 45%, #F3DC8A 62%, #B89128 100%);
+      color: #1A1208;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.22s var(--ease-cinema), box-shadow 0.25s;
+    }
+
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
+      transform: translateX(-130%);
+      animation: btnShimmer 3.8s ease-in-out infinite;
+    }
+
+    @keyframes btnShimmer {
+      0%, 55% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.44);
+    }
+
+    .btn-gold:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(7, 26, 20, 0.68);
+      color: var(--ink-snowlight);
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.2s var(--ease-cinema);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--gold-champagne);
+      background: rgba(13, 43, 34, 0.9);
+      color: var(--gold-champagne);
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.34;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       5. STAGE 0 — SANCTUARY PRELOADER & AUDIO GATE
+       ========================================================================== */
+    .preloader-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 470px;
+      padding: 20px;
+    }
+
+    .star-hero-wrap {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: grid;
+      place-items: center;
+    }
+
+    .star-halo {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 220, 138, 0.32), transparent 68%);
+      animation: haloBreath 3.8s ease-in-out infinite;
+    }
+
+    @keyframes haloBreath {
+      0%, 100% { transform: scale(0.92); opacity: 0.68; }
+      50% { transform: scale(1.14); opacity: 1; }
+    }
+
+    .star-rays-spin {
+      position: absolute;
+      inset: 0;
+      animation: slowSpin 42s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .star-draw path {
+      stroke-dasharray: 480;
+      stroke-dashoffset: 480;
+      animation: drawStar 2.2s var(--ease-cinema) forwards;
+    }
+
+    @keyframes drawStar { to { stroke-dashoffset: 0; } }
+
+    .preloader-kicker {
+      font-family: var(--font-hand);
+      font-size: 1.48rem;
+      color: var(--gold-champagne);
+    }
+
+    .preloader-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5.4vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--ink-snowlight);
+      text-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .preloader-poem {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(0.94rem, 2.8vw, 1.06rem);
+      color: rgba(247, 241, 227, 0.84);
+      line-height: 1.65;
+      max-width: 390px;
+    }
+
+    .gold-progress-track {
+      width: 230px;
+      height: 2px;
+      background: rgba(243, 220, 138, 0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .gold-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-bronze), var(--gold-champagne), var(--gold-classic));
+      transition: width 0.2s ease;
+    }
+
+    /* ==========================================================================
+       6. STAGE 1 — PRIVATE LOGIN GATE
+       ========================================================================== */
+    .login-card {
+      width: 100%;
+      max-width: 428px;
+      padding: 36px 28px 34px;
+      border-radius: 26px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(243, 220, 138, 0.22);
+      text-align: center;
+    }
+
+    .login-card.shake {
+      animation: gentleShake 0.45s cubic-bezier(.36, .07, .19, .97) both;
+    }
+
+    @keyframes gentleShake {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-champagne);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .login-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 5vw, 2.2rem);
+      font-weight: 600;
+      color: var(--ink-snowlight);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .login-sub {
+      font-size: 0.9rem;
+      color: rgba(247, 241, 227, 0.8);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .code-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 52px 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(4, 16, 12, 0.74);
+      color: var(--ink-snowlight);
+      font-family: var(--font-ui);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .code-input::placeholder { color: rgba(247, 241, 227, 0.42); }
+    .code-input:focus {
+      border-color: var(--gold-champagne);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+    .code-input.ice-error {
+      border-color: #8ee3f5 !important;
+      box-shadow: 0 0 0 3px rgba(142, 227, 245, 0.34), 0 0 18px rgba(142, 227, 245, 0.35) !important;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      color: rgba(243, 220, 138, 0.78);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+    }
+
+    .login-error {
+      min-height: 22px;
+      font-size: 0.82rem;
+      color: #a9e9f7;
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .login-error.show { opacity: 1; transform: translateY(0); }
+
+    /* ==========================================================================
+       7. STAGE 2 — 3D WAX-SEAL ENVELOPE UNVEIL
+       ========================================================================== */
+    .envelope-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .envelope-recipient-label {
+      font-family: var(--font-hand);
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--gold-champagne);
+    }
+
+    .envelope-recipient-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 6vw, 2.55rem);
+      font-weight: 700;
+      color: var(--ink-snowlight);
+      margin-top: -14px;
+    }
+
+    .envelope-scene {
+      width: min(92vw, 378px);
+      height: min(61vw, 246px);
+      perspective: 1150px;
+      position: relative;
+      margin: 4px auto;
+    }
+
+    .envelope-3d {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(155deg, #7c2332 0%, var(--maroon-velvet) 58%, #4d131d 100%);
+      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(243, 220, 138, 0.25);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .envelope-letter-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 10%;
+      bottom: 8%;
+      background: linear-gradient(180deg, var(--paper-ivory), var(--paper-parchment));
+      border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-espresso);
+      font-family: var(--font-display);
+      padding: 16px;
+      z-index: 2;
+      transition: transform 1s var(--ease-cinema) 0.4s;
+    }
+
+    .envelope-3d.opened .envelope-letter-peek {
+      transform: translateY(-72%) scale(1.04);
+    }
+
+    .envelope-ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 14px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--gold-bronze), var(--gold-champagne), var(--gold-classic));
+      z-index: 4;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+
+    .envelope-3d.opened .envelope-ribbon-v {
+      opacity: 0;
+      transform: translateX(-50%) scaleY(0.85);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 10px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before,
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .envelope-pocket::before {
+      background: linear-gradient(135deg, #5d1723 0%, #6B1D2A 50%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+    .envelope-pocket::after {
+      background: linear-gradient(225deg, #5a1622 0%, #7a2231 50%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .envelope-bottom-flap {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(0deg, #4b121c 0%, #741f2d 55%, #8a2838 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 10px 10px;
+      pointer-events: none;
+    }
+
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      z-index: 5;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.9s var(--ease-cinema) 0.14s;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.38));
+      pointer-events: none;
+    }
+
+    .envelope-top-flap svg { width: 100%; height: 100%; display: block; }
+
+    .envelope-3d.opened .envelope-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -42%);
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 10;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      animation: sealPulse 2.8s ease-in-out infinite;
+      transition: transform 0.32s var(--ease-cinema), opacity 0.35s ease;
+    }
+
+    .wax-seal-btn:hover { transform: translate(-50%, -42%) scale(1.09); }
+
+    .seal-crack {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .wax-seal-btn.cracking .seal-crack { opacity: 1; }
+    .wax-seal-btn.cracked {
+      animation: none;
+      transform: translate(-50%, -42%) scale(1.5);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)) drop-shadow(0 0 6px rgba(243,220,138,0.32)); }
+      50% { filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5)) drop-shadow(0 0 20px rgba(243,220,138,0.78)); }
+    }
+
+    .tap-seal-hint {
+      font-size: 0.86rem;
+      color: rgba(247, 241, 227, 0.84);
+      max-width: 340px;
+    }
+
+    /* ==========================================================================
+       8. STAGE 3 — 7-CHAPTER INTERACTIVE LETTER READER
+       ========================================================================== */
+    .reader-shell {
+      width: 100%;
+      max-width: 700px;
+      height: 100%;
+      max-height: 850px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 42px;
+    }
+
+    .letter-card {
+      position: relative;
+      flex: 1;
+      max-height: calc(100dvh - 156px);
+      background: linear-gradient(165deg, var(--paper-ivory) 0%, var(--paper-parchment) 100%);
+      color: var(--ink-espresso);
+      border-radius: 22px;
+      border: 1.5px solid rgba(158, 123, 31, 0.48);
+      box-shadow: var(--shadow-deep), inset 0 0 0 6px rgba(250, 243, 230, 0.7), inset 0 0 0 7px rgba(212, 175, 55, 0.34);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      touch-action: pan-y;
+    }
+
+    .linen-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.05;
+      z-index: 2;
+    }
+
+    .corner-botanical {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.82;
+    }
+    .corner-tl { top: 6px; left: 6px; }
+    .corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .corner-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    .chapter-header {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      padding: 16px 46px 6px;
+    }
+
+    .chapter-kicker {
+      font-family: var(--font-hand);
+      font-size: 1.18rem;
+      color: var(--maroon-velvet);
+      font-weight: 700;
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.22rem, 3.8vw, 1.58rem);
+      font-weight: 700;
+      color: var(--ink-espresso);
+      line-height: 1.2;
+    }
+
+    .chapters-viewport {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 22px 24px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(158, 123, 31, 0.38) transparent;
+    }
+
+    .chapter-slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      min-height: 100%;
+    }
+
+    .chapter-slide.active {
+      display: flex;
+      animation: chapterFadeUp 0.55s var(--ease-cinema) both;
+    }
+
+    @keyframes chapterFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Optional Polaroid Frame */
+    .polaroid-slot {
+      position: relative;
+      background: #fff;
+      padding: 8px 8px 26px;
+      border-radius: 4px;
+      box-shadow: 0 10px 24px rgba(43, 33, 24, 0.22);
+      transform: rotate(-2deg);
+      max-width: 165px;
+      margin: 4px auto 0;
+    }
+    .polaroid-slot[hidden] { display: none !important; }
+    .polaroid-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(3deg);
+      width: 58px;
+      height: 17px;
+      background: linear-gradient(90deg, rgba(212,175,55,0.65), rgba(243,220,138,0.82), rgba(212,175,55,0.65));
+      border-radius: 2px;
+    }
+    .polaroid-slot img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; border-radius: 2px; }
+
+    /* Bab 1: Opening */
+    .badges-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+    .gold-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.18), rgba(158,123,31,0.12));
+      border: 1px solid rgba(158,123,31,0.48);
+      color: var(--maroon-velvet);
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .greeting-text {
+      font-size: clamp(0.92rem, 2.5vw, 0.99rem);
+      line-height: 1.76;
+      color: var(--ink-espresso);
+      text-align: center;
+      max-width: 560px;
+    }
+    .deep-reflection {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(0.91rem, 2.4vw, 0.98rem);
+      line-height: 1.72;
+      color: #4A3525;
+      background: rgba(212, 175, 55, 0.1);
+      border-left: 3px solid var(--maroon-velvet);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 16px;
+      max-width: 540px;
+      text-align: left;
+    }
+
+    .stagger-1 { animation: chapterFadeUp 0.55s var(--ease-cinema) 0.05s both; }
+    .stagger-2 { animation: chapterFadeUp 0.55s var(--ease-cinema) 0.16s both; }
+    .stagger-3 { animation: chapterFadeUp 0.55s var(--ease-cinema) 0.28s both; }
+
+    /* Bab 2: Vertical Constellation Timeline */
+    .progress-caption {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--maroon-velvet);
+    }
+
+    .timeline-list {
+      width: 100%;
+      max-width: 540px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 26px;
+    }
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 16px;
+      bottom: 16px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold-bronze), var(--gold-classic), var(--maroon-velvet));
+      opacity: 0.55;
+    }
+    .tl-node {
+      position: relative;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(158, 123, 31, 0.34);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .tl-node.open {
+      border-color: var(--gold-bronze);
+      box-shadow: 0 8px 20px rgba(43, 33, 24, 0.08);
+    }
+    .tl-dot {
+      position: absolute;
+      left: -22px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--paper-ivory);
+      border: 2.5px solid var(--gold-bronze);
+      transition: transform 0.25s, background 0.25s;
+    }
+    .tl-node.open .tl-dot {
+      background: var(--gold-classic);
+      transform: scale(1.25);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+    }
+    .tl-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border: none;
+      background: transparent;
+      color: var(--ink-espresso);
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .tl-tag {
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      color: var(--maroon-velvet);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .tl-body {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 14px;
+      font-size: 0.87rem;
+      line-height: 1.62;
+      color: #46372A;
+      transition: max-height 0.42s var(--ease-cinema), padding 0.42s var(--ease-cinema);
+    }
+    .tl-node.open .tl-body {
+      max-height: 180px;
+      padding: 0 14px 13px;
+    }
+
+    /* Bab 3: 3D Flip Highlight Cards */
+    .highlights-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .highlights-grid { grid-template-columns: 1fr; } }
+
+    .flip-card { perspective: 900px; height: 186px; cursor: pointer; outline: none; }
+    @media (max-width: 600px) { .flip-card { height: 128px; } }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-cinema);
+    }
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 15px 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(43, 33, 24, 0.14);
+    }
+    .flip-front {
+      background: linear-gradient(155deg, #0D2B22 0%, #071A14 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      color: var(--ink-snowlight);
+    }
+    .flip-front .flip-icon { width: 32px; height: 32px; color: var(--gold-champagne); }
+    .flip-front h4 { font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: var(--gold-champagne); line-height: 1.25; }
+    .flip-tap-badge { font-size: 0.68rem; color: rgba(247, 241, 227, 0.68); }
+    .flip-back {
+      background: linear-gradient(155deg, #6B1D2A 0%, #4d131d 100%);
+      border: 1.5px solid rgba(243, 220, 138, 0.65);
+      color: var(--ink-snowlight);
+      transform: rotateY(180deg);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .all-flipped-note {
+      font-family: var(--font-hand);
+      font-size: 1.32rem;
+      color: var(--maroon-velvet);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s, transform 0.5s var(--ease-cinema);
+      text-align: center;
+    }
+    .all-flipped-note.show { opacity: 1; transform: translateY(0); }
+
+    /* Bab 4: Hold-to-Reveal Warmth Lock */
+    .whisper-vault {
+      width: 100%;
+      max-width: 520px;
+      min-height: 270px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #071A14 0%, #102F25 60%, #241016 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      color: var(--ink-snowlight);
+      box-shadow: 0 18px 40px rgba(43, 33, 24, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hold-ring-btn {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle, rgba(212,175,55,0.22), rgba(7,26,20,0.9));
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--gold-champagne);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .hold-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .hold-progress-circle {
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    .whisper-message {
+      display: none;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(0.98rem, 2.7vw, 1.12rem);
+      line-height: 1.78;
+      color: var(--ink-snowlight);
+      animation: chapterFadeUp 0.8s var(--ease-cinema) both;
+    }
+
+    .whisper-vault.unlocked .hold-ui { display: none; }
+    .whisper-vault.unlocked .whisper-message { display: block; }
+    .whisper-vault.unlocked {
+      background: linear-gradient(160deg, #163327 0%, #3E1520 100%);
+      border-color: var(--gold-champagne);
+      box-shadow: 0 0 36px rgba(243, 220, 138, 0.26);
+    }
+
+    /* Bab 5: Verse Shimmer & Devotional Note */
+    .verse-shimmer-frame {
+      position: relative;
+      width: 100%;
+      max-width: 530px;
+      padding: 3px;
+      border-radius: 20px;
+      background: conic-gradient(from var(--angle, 0deg), var(--gold-bronze), var(--gold-champagne), var(--maroon-velvet), var(--gold-classic), var(--gold-bronze));
+      animation: rotateBorder 6s linear infinite;
+      box-shadow: 0 14px 32px rgba(43, 33, 24, 0.2);
+    }
+    @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    @keyframes rotateBorder { to { --angle: 360deg; } }
+
+    .verse-card-inner {
+      background: linear-gradient(165deg, #0D2B22 0%, #071A14 100%);
+      color: var(--ink-snowlight);
+      border-radius: 17px;
+      padding: 22px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .verse-quote { font-family: var(--font-display); font-style: italic; font-size: clamp(0.98rem, 2.6vw, 1.16rem); line-height: 1.7; }
+    .verse-ref { font-size: 0.84rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-champagne); }
+
+    .devotional-box {
+      max-width: 530px;
+      font-size: 0.89rem;
+      line-height: 1.68;
+      color: var(--ink-espresso);
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(158, 123, 31, 0.34);
+      border-radius: 14px;
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    .verse-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    /* Bab 6: Interactive Candle & Sky Lanterns */
+    .candle-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+    .candle-btn { position: relative; border: none; background: transparent; cursor: pointer; padding: 4px 18px; display: grid; place-items: center; }
+    .candle-halo {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243,220,138,0.58) 0%, rgba(212,175,55,0.22) 38%, transparent 72%);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+    .candle-stage.lit .candle-halo { opacity: 1; animation: haloBreath 3s ease-in-out infinite; }
+    .flame-group {
+      transform-origin: 60px 58px;
+      transform: scale(0.42);
+      opacity: 0.32;
+      transition: transform 0.7s var(--ease-cinema), opacity 0.7s ease;
+    }
+    .candle-stage.lit .flame-group { transform: scale(1); opacity: 1; animation: flameFlicker 1.3s ease-in-out infinite alternate; }
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      40% { transform: scale(1.05, 0.96) rotate(1.6deg); }
+      100% { transform: scale(0.98, 1.05) rotate(2.1deg); }
+    }
+
+    .prayer-hint { font-size: 0.84rem; color: var(--maroon-velvet); font-weight: 600; text-align: center; }
+    .prayer-list { width: 100%; max-width: 530px; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .prayer-item {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s var(--ease-cinema), transform 0.6s var(--ease-cinema);
+    }
+    .prayer-item.revealed { opacity: 1; transform: translateY(0); }
+
+    .lantern-form {
+      width: 100%;
+      max-width: 530px;
+      margin-top: 4px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lantern-input {
+      flex: 1;
+      min-width: 180px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(158, 123, 31, 0.45);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink-espresso);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .lantern-input:focus { border-color: var(--maroon-velvet); }
+
+    /* Bab 7: Gift Box & Grand Finale CTA */
+    .gift-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: giftWobble 3.4s ease-in-out infinite;
+    }
+    .gift-btn.opened { animation: none; }
+    @keyframes giftWobble {
+      0%, 84%, 100% { transform: rotate(0deg); }
+      88% { transform: rotate(-3deg); }
+      92% { transform: rotate(3deg); }
+      96% { transform: rotate(-2deg); }
+    }
+    .gift-lid { transform-origin: left bottom; transition: transform 0.75s var(--ease-cinema); }
+    .gift-btn.opened .gift-lid { transform: translate(-12px, -18px) rotate(-28deg); }
+
+    .closing-reveal {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      max-width: 520px;
+      animation: chapterFadeUp 0.7s var(--ease-cinema) both;
+    }
+    .closing-reveal.show { display: flex; }
+    .closing-note { font-size: 0.93rem; line-height: 1.72; color: var(--ink-espresso); }
+    .signature-text { font-family: var(--font-hand); font-size: 2.05rem; font-weight: 700; color: var(--maroon-velvet); line-height: 1.1; }
+    .date-stamp { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-bronze); font-weight: 700; }
+
+    /* Reader Bottom Navigation Bar & 7-Star Constellation */
+    .reader-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px;
+    }
+
+    .star-dots {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .star-dots::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 50%;
+      height: 1px;
+      background: rgba(243, 220, 138, 0.25);
+      z-index: 0;
+    }
+    .star-dot {
+      position: relative;
+      z-index: 1;
+      width: 28px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: rgba(243, 220, 138, 0.32);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s, color 0.25s;
+    }
+    .star-dot svg { width: 15px; height: 15px; }
+    .star-dot.visited { color: rgba(212, 175, 55, 0.78); }
+    .star-dot.active {
+      color: var(--gold-champagne);
+      transform: scale(1.3);
+      filter: drop-shadow(0 0 8px rgba(243, 220, 138, 0.85));
+    }
+
+    @media (max-width: 480px) {
+      .reader-nav .btn-label { display: none; }
+      .reader-nav .btn-ghost, .reader-nav .btn-gold { padding: 10px 14px; }
+    }
+
+    /* ==========================================================================
+       9. STAGE 4 — GRAND FINALE: EMOTIONAL CREDITS & VIDEO RECAP PORTAL
+       ========================================================================== */
+    .finale-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 45%, transparent 32%, rgba(2, 8, 6, 0.86) 100%);
+    }
+
+    .finale-container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 20px;
+      padding: 20px 14px;
+    }
+
+    /* Credits Sequence */
+    .credits-box {
+      min-height: 280px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .credit-line {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.22rem, 4.4vw, 1.85rem);
+      line-height: 1.5;
+      color: var(--ink-snowlight);
+      max-width: 560px;
+      min-height: 92px;
+      display: grid;
+      place-items: center;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.9s var(--ease-cinema), transform 0.9s var(--ease-cinema);
+    }
+    .credit-line.visible { opacity: 1; transform: translateY(0); }
+
+    .constellation-svg {
+      width: min(92vw, 520px);
+      height: auto;
+      display: none;
+      animation: chapterFadeUp 0.9s var(--ease-cinema) both;
+    }
+    .constellation-svg.show { display: block; }
+
+    .credits-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Velvet & Gold Cinema Ticket Portal */
+    .recap-portal {
+      display: none;
+      width: 100%;
+      max-width: 540px;
+      padding: 34px 26px 30px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(107, 29, 42, 0.56) 0%, rgba(7, 26, 20, 0.86) 62%, rgba(4, 16, 12, 0.94) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-deep), 0 0 42px rgba(212, 175, 55, 0.14);
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: chapterFadeUp 0.85s var(--ease-cinema) both;
+    }
+    .recap-portal.show { display: flex; }
+
+    .ticket-badge {
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 220, 138, 0.55);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-champagne);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .recap-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4.8vw, 2rem);
+      color: var(--ink-snowlight);
+      line-height: 1.22;
+    }
+
+    .recap-desc {
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: rgba(247, 241, 227, 0.86);
+    }
+
+    .recap-note {
+      font-size: 0.78rem;
+      color: rgba(243, 220, 138, 0.78);
+    }
+
+    .recap-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .recap-sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 95;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(7, 26, 20, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.58);
+      color: var(--gold-champagne);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s var(--ease-cinema);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Midnight Forest Sanctuary & Volumetric Candlelight -->
+  <div class="sanctuary-bg" aria-hidden="true"></div>
+  <div class="candle-ambient" id="candleAmbient" aria-hidden="true"></div>
+
+  <!-- Background Multi-Layer Canvas (Stars, Aurora, Shooting Stars, Bokeh Snow, Sky Lanterns) -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Parallax Night Landscape (100% Inline SVG) -->
+  <div class="landscape-wrap" aria-hidden="true">
+    <div class="parallax-layer" data-depth="0.025">
+      <svg class="landscape-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+        <path d="M0,250 Q260,148 560,235 T1160,205 Q1320,175 1440,220 L1440,420 L0,420 Z" fill="#0B241C" opacity="0.86" />
+        <path d="M0,295 Q320,212 690,285 T1440,255 L1440,420 L0,420 Z" fill="#081C16" />
+        <g fill="#061611">
+          <polygon points="108,270 128,210 148,270" />
+          <polygon points="145,274 170,196 195,274" />
+          <polygon points="215,278 232,226 249,278" />
+          <polygon points="480,276 502,216 524,276" />
+          <polygon points="512,280 536,204 560,280" />
+          <polygon points="940,274 960,218 980,274" />
+          <polygon points="985,276 1012,195 1039,276" />
+          <polygon points="1055,278 1075,222 1095,278" />
+        </g>
+        <path d="M0,350 Q380,310 780,355 T1440,330 L1440,420 L0,420 Z" fill="#102921" />
+        <path d="M0,352 Q380,312 780,357 T1440,332" fill="none" stroke="rgba(247,241,227,0.22)" stroke-width="2" />
+      </svg>
+    </div>
+
+    <div class="parallax-layer" data-depth="0.045">
+      <svg class="landscape-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+        <g transform="translate(1162, 92)">
+          <polygon points="75,0 81,16 98,17 85,27 89,44 75,35 61,44 65,27 52,17 69,16" fill="#F3DC8A" class="fairy-light" style="animation-duration:2.6s;" />
+          <polygon points="75,28 28,110 122,110" fill="#0B2E23" />
+          <polygon points="75,78 16,178 134,178" fill="#09261D" />
+          <polygon points="75,134 2,254 148,254" fill="#071E17" />
+          <rect x="63" y="254" width="24" height="34" fill="#2B1B12" />
+          <path d="M40,98 Q75,118 110,98" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1.6" />
+          <path d="M26,162 Q75,186 124,162" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1.6" />
+          <path d="M14,234 Q75,260 136,234" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1.6" />
+          <circle class="fairy-light" cx="62" cy="84" r="3.4" fill="#F3DC8A" style="animation-delay:0.2s;" />
+          <circle class="fairy-light" cx="89" cy="96" r="3" fill="#D4AF37" style="animation-delay:1.1s;" />
+          <circle class="fairy-light" cx="46" cy="146" r="3.5" fill="#F3DC8A" style="animation-delay:0.7s;" />
+          <circle class="fairy-light" cx="76" cy="166" r="3.2" fill="#F3DC8A" style="animation-delay:1.9s;" />
+          <circle class="fairy-light" cx="105" cy="150" r="3" fill="#D4AF37" style="animation-delay:0.4s;" />
+          <circle class="fairy-light" cx="30" cy="222" r="3.6" fill="#F3DC8A" style="animation-delay:1.5s;" />
+          <circle class="fairy-light" cx="64" cy="238" r="3.2" fill="#D4AF37" style="animation-delay:0.9s;" />
+          <circle class="fairy-light" cx="98" cy="230" r="3.5" fill="#F3DC8A" style="animation-delay:2.2s;" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Hanging Pendulum Ornaments -->
+  <svg class="ornaments-bar" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <g class="ornament-swing" transform="translate(88, 0)">
+      <line x1="0" y1="0" x2="0" y2="76" stroke="rgba(212,175,55,0.65)" stroke-width="1.4" />
+      <rect x="-7" y="74" width="14" height="9" rx="2" fill="#D4AF37" />
+      <circle cx="0" cy="102" r="22" fill="url(#maroonBauble)" />
+      <circle cx="-7" cy="94" r="5" fill="rgba(255,255,255,0.28)" />
+    </g>
+    <g class="ornament-swing slow" transform="translate(158, 0)">
+      <line x1="0" y1="0" x2="0" y2="48" stroke="rgba(212,175,55,0.65)" stroke-width="1.2" />
+      <rect x="-5" y="46" width="10" height="7" rx="1.5" fill="#9E7B1F" />
+      <circle cx="0" cy="68" r="15" fill="url(#goldBauble)" />
+      <circle cx="-5" cy="62" r="3.5" fill="rgba(255,255,255,0.38)" />
+    </g>
+    <g class="ornament-swing mid" transform="translate(1260, 0)">
+      <line x1="0" y1="0" x2="0" y2="62" stroke="rgba(212,175,55,0.65)" stroke-width="1.2" />
+      <rect x="-6" y="60" width="12" height="8" rx="1.5" fill="#D4AF37" />
+      <circle cx="0" cy="84" r="18" fill="url(#goldBauble)" />
+      <circle cx="-6" cy="77" r="4" fill="rgba(255,255,255,0.38)" />
+    </g>
+    <g class="ornament-swing" transform="translate(1335, 0)">
+      <line x1="0" y1="0" x2="0" y2="94" stroke="rgba(212,175,55,0.65)" stroke-width="1.4" />
+      <rect x="-7" y="92" width="14" height="9" rx="2" fill="#D4AF37" />
+      <circle cx="0" cy="120" r="21" fill="url(#maroonBauble)" />
+      <circle cx="-7" cy="112" r="4.5" fill="rgba(255,255,255,0.28)" />
+    </g>
+    <defs>
+      <radialGradient id="maroonBauble" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#A63446" />
+        <stop offset="55%" stop-color="#6B1D2A" />
+        <stop offset="100%" stop-color="#3A0D15" />
+      </radialGradient>
+      <radialGradient id="goldBauble" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#FAF0BA" />
+        <stop offset="50%" stop-color="#D4AF37" />
+        <stop offset="100%" stop-color="#8A6914" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Floating Minimal HUD -->
+  <div class="hud-controls" role="toolbar" aria-label="Kontrol suasana">
+    <button type="button" class="hud-btn" id="musicToggleBtn" aria-label="Toggle musik Natal" aria-pressed="false">
+      <span class="eq-bars" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
+      <span class="hud-label" id="musicLabel">Musik: Off</span>
+    </button>
+    <button type="button" class="hud-btn" id="snowToggleBtn" aria-label="Ubah intensitas salju">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+      <span class="hud-label" id="snowLabel">Salju: Sedang</span>
+    </button>
+    <button type="button" class="hud-btn" id="logoutBtn" hidden aria-label="Kembali ke halaman login">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      <span class="hud-label">Keluar</span>
+    </button>
+  </div>
+
+  <!-- Foreground Effects Canvas (Sparkles, Confetti, Warm Embers) -->
+  <canvas id="burst-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==========================================================================
+       STAGE 0 — SANCTUARY PRELOADER & AUDIO GATE
+       ========================================================================== -->
+  <section class="stage active" id="stage-0" aria-label="Pembuka Malam Natal">
+    <div class="preloader-box">
+      <div class="star-hero-wrap">
+        <div class="star-halo"></div>
+        <svg class="star-rays-spin" viewBox="0 0 160 160" aria-hidden="true">
+          <g stroke="#F3DC8A" stroke-width="1.1" stroke-linecap="round" opacity="0.55">
+            <line x1="80" y1="6" x2="80" y2="28" /><line x1="80" y1="132" x2="80" y2="154" />
+            <line x1="6" y1="80" x2="28" y2="80" /><line x1="132" y1="80" x2="154" y2="80" />
+            <line x1="27" y1="27" x2="42" y2="42" /><line x1="118" y1="118" x2="133" y2="133" />
+            <line x1="133" y1="27" x2="118" y2="42" /><line x1="42" y1="118" x2="27" y2="133" />
+          </g>
+        </svg>
+        <svg class="star-draw" width="114" height="114" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M60 6 L68 48 L114 60 L68 72 L60 114 L52 72 L6 60 L52 48 Z" stroke="#F3DC8A" stroke-width="2.2" fill="rgba(243,220,138,0.14)" stroke-linejoin="round" />
+          <circle cx="60" cy="60" r="6" fill="#F3DC8A" />
+        </svg>
+      </div>
+
+      <div class="preloader-kicker">Malam Natal 2026</div>
+      <h1 class="preloader-title">CG Youth 21</h1>
+      <p class="preloader-poem">“Di penghujung tahun yang panjang ini, tarik napas sejenak… ada sesuatu yang ditulis pelan-pelan khusus untukmu.”</p>
+
+      <div class="gold-progress-track" aria-hidden="true">
+        <div class="gold-progress-bar" id="preloaderBar"></div>
+      </div>
+
+      <button type="button" class="btn-gold" id="enterNightBtn">
+        <span>Masuk ke Malam Natal</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       STAGE 1 — PRIVATE LOGIN GATE
+       ========================================================================== -->
+  <section class="stage" id="stage-1" aria-label="Halaman Login Kode Rahasia">
+    <div class="login-card" id="loginCard">
+      <div class="login-badge">✦ Private Sanctuary ✦</div>
+      <h2 class="login-title">CG Youth 21 • Christmas 2026</h2>
+      <p class="login-sub">Sebuah ruang kecil yang disimpan rapat untuk menemani malam Natalmu.</p>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="input-group">
+          <input type="password" id="secretCodeInput" class="code-input" placeholder="Masukkan kode rahasiamu..." aria-label="Kode rahasia" required />
+          <button type="button" class="toggle-pw" id="togglePwBtn" aria-label="Tampilkan atau sembunyikan kode rahasia">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+
+        <div class="login-error" id="loginError" role="alert"></div>
+
+        <button type="submit" class="btn-gold" style="width:100%;">
+          <span>Buka Amplop</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       STAGE 2 — 3D WAX-SEAL ENVELOPE UNVEIL
+       ========================================================================== -->
+  <section class="stage" id="stage-2" aria-label="Amplop Segel Lilin Emas">
+    <div class="envelope-stage-wrap">
+      <div class="envelope-recipient-label">Specially sealed for:</div>
+      <div class="envelope-recipient-name" id="envelopeName">Sahabat</div>
+
+      <div class="envelope-scene">
+        <div class="envelope-3d" id="envelope3d">
+          <div class="envelope-letter-peek">
+            <span style="font-family:var(--font-hand); font-size:1.35rem; color:var(--maroon-velvet);">Merry Christmas 2026</span>
+            <strong style="font-size:1.05rem; margin-top:4px;">CG Youth 21</strong>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-bottom-flap"></div>
+          <div class="envelope-ribbon-v"></div>
+          <div class="envelope-top-flap">
+            <svg viewBox="0 0 360 150" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#8A2838" />
+                  <stop offset="100%" stop-color="#5B1622" />
+                </linearGradient>
+              </defs>
+              <polygon points="0,0 360,0 180,148" fill="url(#flapGrad)" stroke="rgba(212,175,55,0.42)" stroke-width="1.5" />
+            </svg>
+          </div>
+          <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="Ketuk segel lilin emas CG 21">
+            <svg width="82" height="82" viewBox="0 0 100 100">
+              <defs>
+                <radialGradient id="waxGold" cx="32%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#FFF2B8" />
+                  <stop offset="40%" stop-color="#D4AF37" />
+                  <stop offset="82%" stop-color="#9E7B1F" />
+                  <stop offset="100%" stop-color="#6B500F" />
+                </radialGradient>
+              </defs>
+              <path d="M50 4 C59 6, 68 3, 76 10 C84 17, 94 22, 95 34 C96 45, 99 54, 93 65 C87 76, 84 86, 72 91 C60 96, 51 99, 39 95 C27 91, 16 86, 10 74 C4 62, 3 52, 6 40 C9 28, 16 17, 27 11 C38 5, 41 2, 50 4 Z" fill="url(#waxGold)" />
+              <circle cx="50" cy="50" r="32" fill="none" stroke="rgba(255,244,196,0.58)" stroke-width="1.6" />
+              <text x="50" y="56" text-anchor="middle" fill="#3D2B07" font-family="Playfair Display, serif" font-weight="700" font-size="20" letter-spacing="1">CG 21</text>
+              <g class="seal-crack" stroke="#FFF9D6" stroke-width="2.4" fill="none" stroke-linecap="round">
+                <path d="M50 8 L45 34 L54 52 L44 74 L50 92" />
+                <path d="M45 34 L26 42" />
+                <path d="M54 52 L74 44" />
+              </g>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="tap-seal-hint" id="sealHint">Ketuk segel lilin emas <strong>“CG 21”</strong> untuk membuka malam yang ditulis untukmu ✨</p>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       STAGE 3 — 7-CHAPTER EMOTIONAL LETTER READER
+       ========================================================================== -->
+  <section class="stage" id="stage-3" aria-label="Pembaca Surat 7 Bab">
+    <div class="reader-shell">
+      <div class="letter-card" id="letterCard">
+        <svg class="linen-overlay" width="100%" height="100%" aria-hidden="true">
+          <filter id="linenNoise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#linenNoise)" />
+        </svg>
+
+        <!-- Botanical Corner Frames -->
+        <svg class="corner-botanical corner-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M8,66 Q10,20 62,10" stroke="#9E7B1F" stroke-width="1.4" />
+          <path d="M12,48 Q26,38 30,22" stroke="#164A37" stroke-width="2" stroke-linecap="round" />
+          <circle cx="19" cy="18" r="3.2" fill="#8F2D3B" />
+          <polygon points="56,16 58,21 63,21 59,24 60,29 56,26 52,29 53,24 49,21 54,21" fill="#D4AF37" />
+        </svg>
+        <svg class="corner-botanical corner-tr" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M8,66 Q10,20 62,10" stroke="#9E7B1F" stroke-width="1.4" /><circle cx="19" cy="18" r="3" fill="#8F2D3B" /></svg>
+        <svg class="corner-botanical corner-bl" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M8,66 Q10,20 62,10" stroke="#9E7B1F" stroke-width="1.4" /><circle cx="19" cy="18" r="3" fill="#8F2D3B" /></svg>
+        <svg class="corner-botanical corner-br" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M8,66 Q10,20 62,10" stroke="#9E7B1F" stroke-width="1.4" /><circle cx="19" cy="18" r="3" fill="#8F2D3B" /></svg>
+
+        <div class="chapter-header">
+          <div class="chapter-kicker" id="chapterKicker">Bab 1 dari 7</div>
+          <h3 class="chapter-title" id="chapterTitle">Ruang Hening & Sapaan Personal</h3>
+        </div>
+
+        <div class="chapters-viewport" id="chaptersViewport">
+          <!-- BAB 1 -->
+          <article class="chapter-slide active" data-chapter="0">
+            <div class="polaroid-slot stagger-1" id="polaroidSlot" hidden>
+              <div class="polaroid-tape"></div>
+              <img id="polaroidImg" alt="Foto kenangan" />
+            </div>
+            <div class="badges-row stagger-1" id="badgesRow"></div>
+            <p class="greeting-text stagger-2" id="greetingText"></p>
+            <div class="deep-reflection stagger-3" id="deepOpeningText"></div>
+          </article>
+
+          <!-- BAB 2 -->
+          <article class="chapter-slide" data-chapter="1">
+            <div class="progress-caption" id="timelineProgress">0 / 4 jejak dibuka</div>
+            <div class="timeline-list" id="timelineList"></div>
+          </article>
+
+          <!-- BAB 3 -->
+          <article class="chapter-slide" data-chapter="2">
+            <p class="prayer-hint" id="flipProgress">Ketuk ketiga kartu untuk membuka apresiasi 2026 (0/3)</p>
+            <div class="highlights-grid" id="highlightsGrid"></div>
+            <div class="all-flipped-note" id="allFlippedNote">Terima kasih sudah bertahan & bersinar sejauh ini ✨</div>
+          </article>
+
+          <!-- BAB 4 -->
+          <article class="chapter-slide" data-chapter="3">
+            <div class="whisper-vault" id="whisperVault">
+              <div class="hold-ui" style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+                <p style="font-size:0.86rem; color:rgba(247,241,227,0.82); max-width:340px;">
+                  Ada satu pesan jujur yang mungkin jarang sempat terucap di tengah ramai & canda CG.
+                </p>
+                <button type="button" class="hold-ring-btn" id="holdSealBtn" aria-label="Tekan dan tahan untuk membuka pesan tersembunyi">
+                  <svg class="hold-ring-svg" viewBox="0 0 112 112">
+                    <circle cx="56" cy="56" r="50" fill="none" stroke="rgba(243,220,138,0.2)" stroke-width="4" />
+                    <circle class="hold-progress-circle" id="holdProgressCircle" cx="56" cy="56" r="50" fill="none" stroke="#F3DC8A" stroke-width="4" stroke-linecap="round" />
+                  </svg>
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+                <span style="font-size:0.78rem; color:var(--gold-champagne); letter-spacing:0.04em;">Tekan & tahan lingkaran hati selama ~1 detik</span>
+              </div>
+              <p class="whisper-message" id="whisperMessage"></p>
+            </div>
+          </article>
+
+          <!-- BAB 5 -->
+          <article class="chapter-slide" data-chapter="4">
+            <div class="verse-shimmer-frame">
+              <div class="verse-card-inner">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="#F3DC8A" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6.1 4.4 2.3 7.2L12 16.4l-6.2 4.4 2.3-7.2L2 9.2h7.6L12 2z"/></svg>
+                <p class="verse-quote" id="verseText"></p>
+                <div class="verse-ref" id="verseRef"></div>
+              </div>
+            </div>
+            <div class="devotional-box" id="devotionalBox"></div>
+            <div class="verse-actions">
+              <button type="button" class="btn-ghost" id="copyVerseBtn" style="color:var(--ink-espresso); background:rgba(212,175,55,0.18); border-color:rgba(158,123,31,0.5);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Salin Ayat</span>
+              </button>
+              <button type="button" class="btn-gold" id="downloadVerseBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Simpan Kartu Ayat (PNG)</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- BAB 6 -->
+          <article class="chapter-slide" data-chapter="5">
+            <div class="candle-stage" id="candleStage">
+              <button type="button" class="candle-btn" id="prayerCandleBtn" aria-label="Ketuk untuk menyalakan lilin doa">
+                <div class="candle-halo"></div>
+                <svg width="114" height="136" viewBox="0 0 120 145" aria-hidden="true">
+                  <g class="flame-group">
+                    <path d="M60 12 C74 34, 78 48, 60 60 C42 48, 46 34, 60 12 Z" fill="#F39C12" opacity="0.9" />
+                    <path d="M60 24 C69 39, 71 49, 60 58 C49 49, 51 39, 60 24 Z" fill="#F3DC8A" />
+                    <ellipse cx="60" cy="51" rx="4" ry="7" fill="#FFFFFF" />
+                  </g>
+                  <line x1="60" y1="56" x2="60" y2="66" stroke="#2B2118" stroke-width="2.5" stroke-linecap="round" />
+                  <rect x="40" y="66" width="40" height="62" rx="6" fill="url(#waxBody)" />
+                  <path d="M40 70 Q50 82 54 72 Q60 88 68 74 Q74 84 80 70 L80 66 L40 66 Z" fill="#FAF3E6" />
+                  <ellipse cx="60" cy="129" rx="34" ry="8" fill="#9E7B1F" />
+                  <ellipse cx="60" cy="127" rx="28" ry="5.5" fill="#D4AF37" />
+                  <defs>
+                    <linearGradient id="waxBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#6B1D2A" />
+                      <stop offset="45%" stop-color="#9B3345" />
+                      <stop offset="100%" stop-color="#52141E" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </button>
+              <div class="prayer-hint" id="prayerHint">Ketuk sumbu lilin untuk menyalakan doa 2027 🕯️</div>
+              <ul class="prayer-list" id="prayerList"></ul>
+
+              <form class="lantern-form" id="lanternForm" autocomplete="off">
+                <input type="text" class="lantern-input" id="lanternInput" maxlength="70" placeholder="Titipkan satu doamu untuk 2027..." aria-label="Titipkan satu doamu untuk 2027" />
+                <button type="submit" class="btn-gold" style="min-height:44px; padding:8px 18px; font-size:0.84rem;">Terbangkan Lentera</button>
+              </form>
+            </div>
+          </article>
+
+          <!-- BAB 7 -->
+          <article class="chapter-slide" data-chapter="6">
+            <button type="button" class="gift-btn" id="giftBoxBtn" aria-label="Ketuk kado Natal untuk membuka pesan penutup">
+              <svg width="114" height="114" viewBox="0 0 120 120" aria-hidden="true">
+                <rect x="22" y="54" width="76" height="54" rx="6" fill="#6B1D2A" stroke="#D4AF37" stroke-width="2" />
+                <rect x="53" y="54" width="14" height="54" fill="url(#giftGold)" />
+                <g class="gift-lid">
+                  <rect x="16" y="38" width="88" height="18" rx="4" fill="#8F2D3B" stroke="#F3DC8A" stroke-width="1.6" />
+                  <rect x="53" y="38" width="14" height="18" fill="url(#giftGold)" />
+                  <path d="M60 38 C44 16, 26 24, 46 38" fill="none" stroke="#F3DC8A" stroke-width="5" stroke-linecap="round" />
+                  <path d="M60 38 C76 16, 94 24, 74 38" fill="none" stroke="#F3DC8A" stroke-width="5" stroke-linecap="round" />
+                </g>
+                <defs>
+                  <linearGradient id="giftGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#9E7B1F" /><stop offset="50%" stop-color="#F3DC8A" /><stop offset="100%" stop-color="#B89128" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="prayer-hint" id="giftHint">Ketuk kado Natal untuk membuka penutup 🎁</span>
+            </button>
+
+            <div class="closing-reveal" id="closingReveal">
+              <p class="closing-note" id="closingNote"></p>
+              <div class="signature-text" id="signatureText"></div>
+              <div class="date-stamp">Desember 2026</div>
+              <button type="button" class="btn-gold" id="toFinaleBtn" style="margin-top:6px;">
+                <span>Lanjut ke Kenangan Bersama • Video Recap CG 2026 →</span>
+              </button>
+              <button type="button" class="btn-ghost" id="rereadBtn" style="color:var(--ink-espresso); background:rgba(212,175,55,0.16); border-color:rgba(158,123,31,0.42);">
+                Baca Ulang Surat
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation & 7-Star Constellation -->
+      <nav class="reader-nav" aria-label="Navigasi bab surat">
+        <button type="button" class="btn-ghost" id="prevChapterBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span class="btn-label">Sebelumnya</span>
+        </button>
+
+        <div class="star-dots" id="starDots" role="tablist" aria-label="Indikator 7 bab"></div>
+
+        <button type="button" class="btn-gold" id="nextChapterBtn" style="min-height:44px; padding:10px 18px;">
+          <span class="btn-label">Lanjut</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       STAGE 4 — GRAND FINALE: EMOTIONAL CREDITS & VIDEO RECAP PORTAL
+       ========================================================================== -->
+  <section class="stage" id="stage-4" aria-label="Grand Finale Video Recap CG Youth 21">
+    <div class="finale-vignette" aria-hidden="true"></div>
+    <div class="finale-container">
+      <!-- Emotional Credits Montage -->
+      <div class="credits-box" id="creditsBox">
+        <div class="credit-line" id="creditLine"></div>
+
+        <!-- Constellation of 7 Stars -->
+        <svg class="constellation-svg" id="constellationSvg" viewBox="0 0 560 160" aria-label="Konstelasi 7 Bintang CG Youth 21">
+          <g stroke="rgba(243,220,138,0.38)" stroke-width="1.3" fill="none">
+            <polyline points="55,105 130,52 210,96 285,38 360,92 435,54 505,100" />
+          </g>
+          <g id="constellationNodes"></g>
+        </svg>
+
+        <div class="credits-controls" id="creditsControls">
+          <button type="button" class="btn-ghost" id="pauseCreditsBtn">Pause</button>
+          <button type="button" class="btn-gold" id="skipCreditsBtn">Lewati ke Video →</button>
+        </div>
+      </div>
+
+      <!-- Velvet & Gold Cinema Ticket Portal -->
+      <div class="recap-portal" id="recapPortal">
+        <div class="ticket-badge">✦ Cinema Ticket • CG Youth 21 ✦</div>
+        <h2 class="recap-title">Satu Kenangan Terakhir untuk Dikenang Bersama</h2>
+        <p class="recap-desc">
+          Video recap perjalanan CG Youth 21 sepanjang 2026 sudah disiapkan di folder Google Drive berikut. Ambil waktu sebentar, siapkan tisu bila perlu, dan nikmati setiap detik yang Tuhan izinkan kita lewati bersama.
+        </p>
+
+        <div class="recap-actions">
+          <a id="recapDriveLink" class="btn-gold" href="https://drive.google.com/drive/folders/1Zrj1v0wad1qNrYfJ9B_D685i-cHZoj6R" target="_blank" rel="noopener noreferrer" style="width:100%;">
+            <span>Tonton Video Recap CG Youth 21 (2026) ↗</span>
+          </a>
+          <button type="button" class="btn-ghost" id="copyDriveBtn" style="width:100%;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Salin Link Folder Drive</span>
+          </button>
+        </div>
+
+        <p class="recap-note">Link akan berisi file video recap CG tahun 2026.</p>
+
+        <div class="recap-sub-nav">
+          <button type="button" class="btn-ghost" id="replayCreditsBtn">Putar Ulang Credits</button>
+          <button type="button" class="btn-ghost" id="backToLetterBtn">Baca Ulang Surat</button>
+          <button type="button" class="btn-ghost" id="backToStartBtn">Kembali ke Awal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ========================================================================
+         KONFIGURASI GLOBAL (MUDAH DIEDIT)
+         ======================================================================== */
+      const CONFIG = {
+        SENDER_NAME: 'Peter',
+        RECAP_VIDEO_URL: 'https://drive.google.com/drive/folders/1Zrj1v0wad1qNrYfJ9B_D685i-cHZoj6R',
+        CUSTOM_AUDIO_URL: '',
+        USE_PLAIN_PASSWORD_MODE: true
+        // Panduan Mode Hash SHA-256:
+        // 1. Buka DevTools Console, jalankan: await window.generatePasswordHash('zelda-natal26')
+        // 2. Isi hasilnya ke properti `hash` anggota terkait di bawah
+        // 3. Ubah USE_PLAIN_PASSWORD_MODE menjadi false
+      };
+
+      window.generatePasswordHash = async function (text) {
+        const enc = new TextEncoder().encode(String(text).trim().toLowerCase());
+        const buf = await crypto.subtle.digest('SHA-256', enc);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      };
+
+      /* ========================================================================
+         DATA LENGKAP 7 ANGGOTA CG YOUTH 21 (FAKTA ASLI + PENGAYAAN EMOSIONAL)
+         ======================================================================== */
+      const MEMBERS = [
+        {
+          id: 'zelda',
+          name: 'Zelda',
+          password: 'zelda-natal26',
+          hash: '',
+          photoUrl: '',
+          badges: ['Voltage', 'Sidang Selesai', 'Road to Cumlaude'],
+          opening: 'Selamat Natal, Zelda! Tahun ini benar-benar luar biasa buat kamu. Aku bangga banget lihat perjalanan kamu sampai akhirnya berhasil melewati sidang dan sekarang lagi bersiap menuju wisuda cumlaude. Itu bukan pencapaian kecil, melainkan bukti dari kerja keras, ketekunan, dan penyertaan Tuhan dalam hidup kamu. Di tengah kesibukan kuliah yang padat, kamu juga tetap luar biasa dalam pelayanan di Voltage. Hati kamu yang mau terus melayani dan kasih terbaik itu benar-benar jadi inspirasi dan berkat buat banyak orang.',
+          deepOpening: 'Di balik senyum lega setelah sidang itu, pasti ada banyak malam panjang, revisi yang bikin kepala penuh, dan doa diam-diam saat rasanya tenaga hampir habis. Tuhan melihat setiap tetes keringatmu—dan Ia tidak membiarkan satu pun berjalan sia-sia.',
+          timeline: [
+            { tag: 'Awal Langkah', title: 'Memulai Perjuangan Akhir', desc: 'Menata fokus di tengah jadwal kuliah yang padat dan komitmen pelayanan di Voltage.' },
+            { tag: 'Badai & Lelah', title: 'Malam Panjang & Revisi', desc: 'Tetap tekun melangkah meski ada lelah dan tekanan menjelang garis akhir.' },
+            { tag: 'Titik Terang', title: 'Sidang Selesai & Cumlaude', desc: 'Kerja keras, disiplin, dan penyertaan Tuhan berbuah kelulusan yang luar biasa.' },
+            { tag: 'Penuh Syukur', title: 'Hati yang Terus Melayani', desc: 'Tetap all-out di Voltage dan menjadi berkat bagi banyak jiwa.' }
+          ],
+          highlights: [
+            { title: 'Lulus Sidang!', desc: 'Berhasil melewati sidang skripsi dengan keren setelah semua kerja keras dan ketekunan.' },
+            { title: 'Calon Wisudawan Cumlaude', desc: 'Bukti nyata bahwa disiplin, fokus, dan penyertaan Tuhan membuahkan hasil luar biasa.' },
+            { title: 'Pelayanan di Voltage', desc: 'Tetap all-out dan memberi yang terbaik di Voltage bahkan saat jadwal kuliah sedang padat-padatnya.' }
+          ],
+          hiddenWhisper: 'Zelda, mungkin kamu jarang dengar ini secara langsung: cara kamu tetap memilih melayani di Voltage saat diri sendiri sedang lelah itu sungguh langka. Tuhan sedang membentuk karakter seorang pemimpin yang rendah hati dan tahan uji di dalam hidupmu.',
+          verse: {
+            ref: 'Kolose 3:23',
+            text: 'Apa pun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.'
+          },
+          devotionalNote: 'Gelar cumlaude adalah buah dari ketekunan, tapi hati yang melakukan segalanya untuk Tuhan adalah mahkota yang tidak akan pernah pudar di musim hidup berikutnya.',
+          prayers: [
+            'Semoga wisuda nanti berjalan lancar, berkesan, dan penuh sukacita bersama keluarga.',
+            'Tuhan membuka pintu-pintu masa depan, karier, dan kesempatan baru yang luar biasa setelah lulus.',
+            'Api pelayanan kamu di Voltage tetap menyala dan makin dipakai Tuhan menjadi berkat bagi banyak jiwa.'
+          ],
+          closingNote: 'Terima kasih sudah menjadi inspirasi di CG Youth 21 sepanjang 2026, Zelda. Melangkahlah ke babak baru setelah wisuda dengan hati yang penuh damai—Tuhan berjalan di depanmu.'
+        },
+        {
+          id: 'tasya',
+          name: 'Kak Tasya',
+          password: 'tasya-natal26',
+          hash: '',
+          photoUrl: '',
+          badges: ['Calon Dokter', 'Koas', 'Eagle Kids', 'CG Youth 21'],
+          opening: 'Selamat Natal, Kak Tasya! Aku sangat bangga lihat perjuangan Kakak menjalani masa koas menuju gelar dokter. Aku tahu jadwalnya pasti melelahkan dan penuh tantangan, tapi Kakak tetap menjalaninya dengan penuh semangat. Yang makin bikin kagum, di sela-sela kesibukan koas, Kakak masih setia melayani di Eagle Kids dan selalu hadir ke CG Youth 21 dengan energi positif yang menular. Kehadiran Kakak selalu bikin suasana CG makin hangat dan hidup.',
+          deepOpening: 'Tidak semua orang melihat betapa beratnya jaga malam, jam tidur yang terpotong, dan tanggung jawab besar di dunia medis. Namun ketika Kakak hadir di Eagle Kids dan CG dengan senyum hangat, di situlah kasih Kristus terasa nyata.',
+          timeline: [
+            { tag: 'Awal Langkah', title: 'Panggilan Menjadi Dokter', desc: 'Melangkah mantap menjalani rutinitas koas yang menuntut ketangguhan ekstra.' },
+            { tag: 'Badai & Lelah', title: 'Jadwal Padat & Lelah Fisik', desc: 'Tetap tabah melewati hari-hari panjang di rumah sakit dan tugas belajar.' },
+            { tag: 'Titik Terang', title: 'Kasih untuk Eagle Kids', desc: 'Masih menyisihkan tenaga terbaik untuk melayani generasi kecil.' },
+            { tag: 'Penuh Syukur', title: 'Energi Hangat CG Youth 21', desc: 'Menjadi sumber kehangatan yang selalu menghidupkan suasana CG.' }
+          ],
+          highlights: [
+            { title: 'Pejuang Koas Tangguh', desc: 'Tetap semangat dan tabah menjalani rutinitas koas yang melelahkan menuju gelar dokter.' },
+            { title: 'Hati untuk Eagle Kids', desc: 'Masih menyisihkan tenaga dan waktu terbaik buat melayani anak-anak di Eagle Kids.' },
+            { title: 'Energi Positif CG', desc: 'Selalu datang ke CG Youth 21 dengan semangat yang menular dan bikin suasana makin hidup.' }
+          ],
+          hiddenWhisper: 'Kak Tasya, kalau suatu hari tubuh terasa sangat lelah sampai rasanya ingin istirahat sebentar dari semuanya, tidak apa-apa. Kamu sudah memberi jauh lebih banyak dari yang orang lihat—dan Tuhan sendiri yang akan memeluk serta memulihkan tenagamu.',
+          verse: {
+            ref: 'Galatia 6:9',
+            text: 'Janganlah kita jemu-jemu berbuat baik, karena apabila sudah datang waktunya, kita akan menuai, jika kita tidak menjadi lemah.'
+          },
+          devotionalNote: 'Setiap kebaikan yang Kakak tabur—baik di ruang pasien maupun di hadapan anak-anak Eagle Kids—sedang dicatat Tuhan sebagai tuaian indah di waktu-Nya.',
+          prayers: [
+            'Tuhan selalu mengaruniakan kesehatan, stamina ekstra, dan ketenangan di setiap tugas koas maupun persiapan menjadi dokter.',
+            'Setiap benih kasih yang Kakak tabur di Eagle Kids berbuah manis di waktu Tuhan.',
+            'Tuhan menjadikan Kak Tasya saluran kesembuhan, penghiburan, dan pengharapan bagi banyak orang.'
+          ],
+          closingNote: 'Terima kasih sudah selalu membawa kehangatan ke CG Youth 21, Kak Tasya. Semoga tangan dan hatimu selalu dipakai Tuhan menjadi pembawa kesembuhan di mana pun Kakak berada.'
+        },
+        {
+          id: 'gita',
+          name: 'Kak Gita',
+          password: 'gita-natal26',
+          hash: '',
+          photoUrl: '',
+          badges: ['Eagle Kids', 'Road to Skripsi', 'Karier', 'CG Youth 21'],
+          opening: 'Selamat Natal, Kak Gita! Aku bangga banget sama Kak Gita yang keren banget bisa tetap bekerja dengan maksimal, penuh semangat, dan selalu membawa suasana ceria ke mana pun Kakak pergi. Sebentar lagi masuk fase skripsian, tapi aku yakin dengan semangat dan ketekunan yang Kakak punya, semuanya pasti bisa dilewati dengan baik. Terima kasih juga untuk hati Kakak yang setia melayani di Eagle Kids dan selalu happy setiap datang ke CG Youth 21—senyum dan energi Kakak benar-benar jadi sukacita buat kita semua.',
+          deepOpening: 'Membagi hati antara tanggung jawab pekerjaan, persiapan skripsi, dan pelayanan bukan hal mudah. Tetapi Kakak menjalaninya sambil tetap membawa tawa ringan yang menyembuhkan orang-orang di sekitar.',
+          timeline: [
+            { tag: 'Awal Langkah', title: 'Konsisten Berkarya', desc: 'Menjalani dunia kerja dengan profesional, maksimal, dan penuh semangat.' },
+            { tag: 'Badai & Lelah', title: 'Bersiap Masuk Skripsi', desc: 'Mengumpulkan keberanian dan ritme baru menjelang tantangan akademik.' },
+            { tag: 'Titik Terang', title: 'Setia di Eagle Kids', desc: 'Terus melayani anak-anak dengan sukacita yang tulus.' },
+            { tag: 'Penuh Syukur', title: 'Pembawa Sukacita CG', desc: 'Senyum dan keceriaan Kakak selalu jadi penghangat di CG Youth 21.' }
+          ],
+          highlights: [
+            { title: 'Kerja Maksimal', desc: 'Tetap konsisten, profesional, dan penuh semangat menjalani dunia kerja.' },
+            { title: 'Siap Hadapi Skripsi', desc: 'Punya ketekunan dan optimisme besar menjelang fase skripsian.' },
+            { title: 'Pembawa Sukacita', desc: 'Setia melayani di Eagle Kids dan selalu happy setiap hadir di CG Youth 21.' }
+          ],
+          hiddenWhisper: 'Kak Gita, tawa Kakak yang selalu menular itu adalah hadiah buat banyak orang. Jangan pernah ragu akan kemampuanmu saat skripsi nanti dimulai—Tuhan menyertai langkah orang yang tekun dan berserah.',
+          verse: {
+            ref: 'Amsal 16:3',
+            text: 'Serahkanlah perbuatanmu kepada Tuhan, maka terlaksanalah segala rencanamu.'
+          },
+          devotionalNote: 'Di tengah rencana kerja dan skripsi 2027, menyerahkan setiap detail kepada Tuhan adalah kunci ketenangan sekaligus keberhasilan yang sejati.',
+          prayers: [
+            'Pekerjaan Kakak makin diberkati, lancar, dan terus berkembang ke level yang lebih baik.',
+            'Proses skripsian nanti diberi hikmat, ide yang jernih, kelancaran, serta dosen pembimbing yang mendukung.',
+            'Sukacita Tuhan melimpah di hati Kakak dan pelayanan di Eagle Kids makin berdampak besar buat generasi kecil.'
+          ],
+          closingNote: 'Terima kasih sudah selalu menjadi sumber tawa dan sukacita di CG Youth 21, Kak Gita. Tetap bersinar dan yakinlah 2027 akan menjadi tahun penuh terobosan indah buat Kakak!'
+        },
+        {
+          id: 'neta',
+          name: 'Kak Neta',
+          password: 'neta-natal26',
+          hash: '',
+          photoUrl: '',
+          badges: ['Duta Budaya', 'Sempro Selesai', 'Multi-Juara', 'CG Youth 21'],
+          opening: 'Selamat Natal, Kak Neta! Tahun ini adalah tahun yang gemilang buat Kakak. Aku bangga sekali melihat semua pencapaian Kakak—dari menjadi Duta Budaya, berhasil melewati sempro, bersiap menuju wisuda, sampai memborong banyak juara tahun ini. Kakak membuktikan bahwa anak Tuhan bisa berprestasi, bersinar, dan tetap rendah hati. Terima kasih juga sudah terus setia dalam pelayanan dan bertumbuh bersama di CG Youth 21.',
+          deepOpening: 'Di balik panggung yang bersinar dan deretan piala tahun ini, pasti ada latihan diam-diam, keraguan yang dilawan dengan doa, dan usaha keras yang tidak terlihat orang. Kerendahan hati Kakak membuat terang itu terasa hangat.',
+          timeline: [
+            { tag: 'Awal Langkah', title: 'Bersinar sebagai Duta Budaya', desc: 'Membawa dampak positif dan kebanggaan sebagai perwakilan budaya.' },
+            { tag: 'Badai & Lelah', title: 'Persiapan Sempro & Kompetisi', desc: 'Membagi waktu dengan tekun di balik sorotan panggung.' },
+            { tag: 'Titik Terang', title: 'Multi-Juara & Sempro Selesai', desc: 'Satu langkah besar sudah terlewati menuju hari wisuda!' },
+            { tag: 'Penuh Syukur', title: 'Tetap Rendah Hati di CG', desc: 'Setia melayani dan bertumbuh bersama keluarga CG Youth 21.' }
+          ],
+          highlights: [
+            { title: 'Duta Budaya', desc: 'Bersinar membawa dampak positif dan kebanggaan sebagai perwakilan budaya.' },
+            { title: 'Banyak Juara di 2026', desc: 'Tahun yang gemilang penuh prestasi sambil tetap rendah hati.' },
+            { title: 'Sempro → Wisuda', desc: 'Satu langkah besar sudah terlewati, makin dekat menuju hari wisuda!' }
+          ],
+          hiddenWhisper: 'Kak Neta, pencapaianmu hebat, tapi hal yang paling membanggakan adalah hatimu yang tetap mau belajar, tetap membumi, dan tetap mengarahkan kemuliaan kepada Tuhan.',
+          verse: {
+            ref: 'Matius 5:16',
+            text: 'Demikianlah hendaknya terangmu bercahaya di depan orang, supaya mereka melihat perbuatanmu yang baik dan memuliakan Bapamu yang di sorga.'
+          },
+          devotionalNote: 'Terang terbaik bukanlah yang menyilaukan, melainkan yang membuat orang lain merasa hangat dan akhirnya memuliakan Bapa di sorga.',
+          prayers: [
+            'Persiapan skripsi hingga sidang dan wisuda berjalan mulus serta membuahkan hasil terbaik.',
+            'Setiap talenta, prestasi, dan peran Kak Neta sebagai Duta Budaya makin dipakai Tuhan menjadi terang.',
+            'Tuhan membuka panggung-panggung baru yang lebih luas untuk memuliakan nama-Nya lewat hidup Kakak.'
+          ],
+          closingNote: 'Selamat Natal, Kak Neta! Teruslah bersinar dengan lembut dan rendah hati di setiap panggung yang Tuhan percayakan di 2027.'
+        },
+        {
+          id: 'daniel',
+          name: 'Ko Daniel',
+          password: 'daniel-natal26',
+          hash: '',
+          photoUrl: '',
+          badges: ['Pekerja Keras', 'Pembawa Ceria', 'Teladan CG Youth 21'],
+          opening: 'Selamat Natal, Ko Daniel! Aku bangga lihat ketekunan Koko yang rajin bekerja tapi tetap mampu menjaga hati yang happy dan membawa keceriaan buat orang-orang di sekitar. Di balik semua kesibukan dan pelayanan Koko, aku tahu tahun ini pasti ada pergumulan sendiri juga. Terima kasih sudah tetap kuat, setia, dan terus jadi teladan yang baik buat kita semua di CG Youth 21.',
+          deepOpening: 'Menjaga wajah tetap ceria saat di dalam hati ada doa berat untuk keluarga bukanlah hal yang ringan. Tetapi di situlah iman dan kekuatan seorang teladan diuji—dan Koko tidak pernah menghadapinya sendirian.',
+          timeline: [
+            { tag: 'Awal Langkah', title: 'Etos Kerja yang Tekun', desc: 'Menunjukkan konsistensi dan kerja keras yang luar biasa sepanjang tahun.' },
+            { tag: 'Badai & Lelah', title: 'Pergumulan & Doa untuk Papa', desc: 'Tetap teguh dan percaya pada kuasa pemulihan Tuhan.' },
+            { tag: 'Titik Terang', title: 'Tetap Membawa Keceriaan', desc: 'Mampu menjaga hati yang happy dan menghibur orang di sekitar.' },
+            { tag: 'Penuh Syukur', title: 'Teladan CG Youth 21', desc: 'Setia melayani dan menguatkan keluarga rohani kita.' }
+          ],
+          highlights: [
+            { title: 'Tekun & Rajin Bekerja', desc: 'Menunjukkan etos kerja yang luar biasa dan konsisten sepanjang tahun.' },
+            { title: 'Hati yang Happy', desc: 'Tetap mampu menjaga sukacita dan menyebarkan keceriaan ke sekitar.' },
+            { title: 'Kuat & Setia', desc: 'Tetap teguh melayani dan jadi teladan yang baik di tengah pergumulan.' }
+          ],
+          hiddenWhisper: 'Ko Daniel, kamu tidak harus selalu terlihat kuat sendirian. Saat lelah atau khawatir, biarkan kami di CG Youth 21 ikut berdiri di sampingmu—terutama dalam doa untuk kesembuhan total Papa.',
+          verse: {
+            ref: 'Filipi 4:6-7',
+            text: 'Janganlah hendaknya kamu kuatir tentang apa pun juga, tetapi nyatakanlah dalam segala hal keinginanmu kepada Allah dalam doa dan permohonan dengan ucapan syukur. Damai sejahtera Allah, yang melampaui segala akal, akan memelihara hati dan pikiranmu dalam Kristus Yesus.'
+          },
+          devotionalNote: 'Di tengah hal-hal yang di luar kendali kita, damai sejahtera Allah sanggup menjaga hati dan pikiran tetap tenang seperti jangkar yang kokoh.',
+          prayers: [
+            'Doa khusus agar Papa Koko segera diberikan kesembuhan total, pemulihan kesehatan, dan kekuatan baru dari Tuhan.',
+            'Pekerjaan dan usaha Ko Daniel makin diberkati dan diberi kelancaran di setiap rencana.',
+            'Damai sejahtera Tuhan yang melampaui segala akal terus memenuhi hati Koko dan seluruh keluarga.'
+          ],
+          closingNote: 'Terima kasih sudah menjadi teladan keteguhan dan sukacita bagi kami, Ko Daniel. Kami terus berdoa bersama Koko untuk pemulihan Papa dan damai Natal di rumah Koko.'
+        },
+        {
+          id: 'cindy',
+          name: 'Cindy',
+          password: 'cindy-natal26',
+          hash: '',
+          photoUrl: '',
+          badges: ['Maba Aktif', 'Rajin Pelayanan', 'CG Youth 21'],
+          opening: 'Selamat Natal, Cindy! Aku bangga banget lihat semangat kamu sebagai maba yang luar biasa keren—aktif menjalani perkuliahan, cepat beradaptasi, dan tetap rajin banget dalam pelayanan. Nggak semua orang bisa menyeimbangkan dunia baru di kampus sekaligus tetap menjaga komitmen melayani Tuhan, tapi kamu melakukannya dengan begitu baik dan antusias. Pertahankan semangat itu ya!',
+          deepOpening: 'Memasuki dunia kampus adalah babak baru yang penuh warna sekaligus tantangan. Di saat banyak orang memilih melupakan akar mereka demi arus baru, kamu justru memilih bertumbuh bersama Tuhan dan komunitas.',
+          timeline: [
+            { tag: 'Awal Langkah', title: 'Babak Baru Mahasiswa Baru', desc: 'Berani melangkah masuk ke dunia perkuliahan dengan semangat besar.' },
+            { tag: 'Badai & Lelah', title: 'Ritme & Adaptasi Baru', desc: 'Belajar menyeimbangkan jadwal kuliah, teman baru, dan istirahat.' },
+            { tag: 'Titik Terang', title: 'Komitmen Pelayanan Terjaga', desc: 'Tetap rajin dan antusias melayani Tuhan sejak awal semester.' },
+            { tag: 'Penuh Syukur', title: 'Akar yang Kuat di CG', desc: 'CG Youth 21 selalu menjadi rumah tempat pulang dan bertumbuh.' }
+          ],
+          highlights: [
+            { title: 'Maba Bersemangat', desc: 'Cepat beradaptasi dan aktif banget menjalani dunia perkuliahan baru.' },
+            { title: 'Komitmen Pelayanan', desc: 'Meski baru mulai kuliah, tetap rajin dan antusias dalam melayani Tuhan.' },
+            { title: 'Energi Keren', desc: 'Menunjukkan keseimbangan luar biasa antara studi, komunitas, dan pelayanan.' }
+          ],
+          hiddenWhisper: 'Cindy, kalau nanti di kampus ada masa-masa bingung atau merasa sendirian, ingat selalu bahwa kamu punya rumah di CG Youth 21. Jangan pernah kecilkan arti usiamu—terangmu besar.',
+          verse: {
+            ref: '1 Timotius 4:12',
+            text: 'Jangan seorang pun menganggap engkau rendah karena engkau muda. Jadilah teladan bagi orang-orang percaya, dalam perkataanmu, dalam tingkah lakumu, dalam kasihmu, dalam kesetiaanmu dan dalam kesucianmu.'
+          },
+          devotionalNote: 'Usia muda bukanlah batas untuk dipakai Tuhan secara luar biasa—justru sekarang adalah waktu terbaik untuk menaruh akar iman yang dalam.',
+          prayers: [
+            'Perjalanan awal Cindy di bangku kuliah penuh sukacita, teman-teman positif, dan nilai membanggakan.',
+            'Hati Cindy tetap menyala-nyala dalam pelayanan dan makin bertumbuh dalam pengenalan akan Tuhan.',
+            'Tuhan memakai Cindy menjadi teladan yang bersinar baik di lingkungan kampus maupun di CG Youth 21.'
+          ],
+          closingNote: 'Selamat Natal, Cindy! Teruslah melangkah berani di dunia kampus—dan ingat, CG Youth 21 selalu jadi tempat pulang buat kamu.'
+        },
+        {
+          id: 'jenni',
+          name: 'Kak Jenni',
+          password: 'jenni-natal26',
+          hash: '',
+          photoUrl: '',
+          badges: ['Voltage', 'Eagle Kids', 'Lulus & Berkarier', 'CG Youth 21'],
+          opening: 'Selamat Natal, Kak Jenni! Aku bangga sekali sama Kakak—sudah lulus dengan keren, sekarang menapaki dunia kerja dengan baik, tapi komitmen pelayanan Kakak sama sekali nggak kendor. Kesetiaan Kakak melayani dengan sungguh-sungguh di Voltage sekaligus turun langsung di Eagle Kids benar-benar luar biasa. Terima kasih sudah menunjukkan arti melayani dengan hati yang tulus dan konsisten.',
+          deepOpening: 'Masa transisi dari kampus ke dunia kerja sering kali membuat orang memilih mundur dari pelayanan. Tetapi Kakak justru memilih tetap memberi yang terbaik di dua ladang pelayanan sekaligus—itu bukan hal kecil di mata Tuhan.',
+          timeline: [
+            { tag: 'Awal Langkah', title: 'Lulus & Memulai Karier', desc: 'Menapaki dunia kerja dengan penuh dedikasi dan tanggung jawab.' },
+            { tag: 'Badai & Lelah', title: 'Dua Ladang Pelayanan', desc: 'Tetap konsisten meski waktu dan tenaga harus dibagi dengan bijak.' },
+            { tag: 'Titik Terang', title: 'Setia di Voltage & Eagle Kids', desc: 'Menunjukkan arti melayani dengan hati yang tulus dan konsisten.' },
+            { tag: 'Penuh Syukur', title: 'Dampak Nyata yang Abadi', desc: 'Setiap jerih payah Kakak sangat berharga di hadapan Tuhan.' }
+          ],
+          highlights: [
+            { title: 'Lulus & Kerja Keren', desc: 'Berhasil lulus dengan baik dan menapaki dunia kerja dengan penuh dedikasi.' },
+            { title: 'Setia di Voltage', desc: 'Konsisten melayani sungguh-sungguh di Voltage dengan hati yang tulus.' },
+            { title: 'Hati di Eagle Kids', desc: 'Juga turun langsung melayani anak-anak di Eagle Kids tanpa kenal lelah.' }
+          ],
+          hiddenWhisper: 'Kak Jenni, mungkin tidak semua orang sempat mengucapkan terima kasih setiap minggu, tapi kesetiaanmu di balik layar itu sangat indah dan tidak pernah luput dari perhatian Tuhan.',
+          verse: {
+            ref: '1 Korintus 15:58',
+            text: 'Karena itu, saudara-saudaraku yang kekasih, berdirilah teguh, jangan goyah, dan giatlah selalu dalam pekerjaan Tuhan! Sebab kamu tahu, bahwa dalam persekutuan dengan Tuhan jerih payahmu tidak sia-sia.'
+          },
+          devotionalNote: 'Di dunia kerja ada upah bulanan, tetapi di dalam Tuhan ada upah kekal—jerih payahmu tidak pernah sia-sia.',
+          prayers: [
+            'Karier dan pekerjaan Kak Jenni terus diberkati, berkembang, dan membuka peluang terbaik.',
+            'Tuhan melimpahkan kesehatan, kekuatan fisik, dan sukacita baru setiap hari.',
+            'Kakak tetap teguh dan berdampak di Voltage serta Eagle Kids, karena setiap jerih payah Kakak sangat berharga di mata Tuhan.'
+          ],
+          closingNote: 'Terima kasih atas teladan kesetiaan yang begitu tulus, Kak Jenni. Selamat Natal—kiranya Tuhan melipatgandakan sukacita dan berkat di setiap langkahmu di 2027.'
+        }
+      ];
+
+      const CHAPTER_META = [
+        { kicker: 'Bab 1 dari 7', title: 'Ruang Hening & Sapaan Personal' },
+        { kicker: 'Bab 2 dari 7', title: 'Jejak Musim 2026' },
+        { kicker: 'Bab 3 dari 7', title: '3 Hal yang Aku Banggakan di 2026' },
+        { kicker: 'Bab 4 dari 7', title: 'Bisikan yang Mungkin Jarang Kamu Dengar' },
+        { kicker: 'Bab 5 dari 7', title: 'Firman untuk Langkahmu' },
+        { kicker: 'Bab 6 dari 7', title: 'Lilin Doa, Harapan 2027 & Langit Lentera' },
+        { kicker: 'Bab 7 dari 7', title: 'Penutup & Kado Natal' }
+      ];
+
+      const CREDIT_LINES = [
+        '2026 tidak selalu mudah…',
+        'Ada tawa yang memenuhi meja, ada pula lelah yang tak selalu sempat diceritakan.',
+        'Ada doa-doa singkat di sela sibuknya kuliah, koas, skripsi, kerja, dan pelayanan.',
+        'Terima kasih sudah bertumbuh, bertahan, dan tetap pulang ke rumah kecil ini…',
+        'Untuk setiap cerita, canda, air mata, dan kesetiaan yang kita bagi bersama…'
+      ];
+
+      /* ========================================================================
+         STATE & HELPERS
+         ======================================================================== */
+      let currentStage = 0;
+      let currentMember = null;
+      let currentChapter = 0;
+      let visitedChapters = new Set([0]);
+      let timelineOpened = new Set();
+      let cardsFlipped = new Set();
+      let whisperUnlocked = false;
+      let candleLit = false;
+      let giftOpened = false;
+
+      const stages = [0, 1, 2, 3, 4].map(i => document.getElementById(`stage-${i}`));
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2700);
+      }
+
+      function goToStage(idx) {
+        currentStage = idx;
+        stages.forEach((s, i) => s.classList.toggle('active', i === idx));
+        document.getElementById('logoutBtn').hidden = (idx < 2);
+        if (idx !== 3 || currentChapter !== 5 || !candleLit) {
+          document.body.classList.remove('candle-room-lit');
+        }
+      }
+
+      function copyTextSafe(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(successMsg);
+      }
+
+      /* ========================================================================
+         SYMPHONIC MUSIC BOX + SANCTUARY PAD + MICRO SFX (WEB AUDIO API)
+         ======================================================================== */
+      const audioEngine = {
+        ctx: null,
+        master: null,
+        reverb: null,
+        customAudio: null,
+        playing: false,
+        timer: null,
+        step: 0,
+        melody: [
+          [392.00, 1.5], [440.00, 0.5], [392.00, 1.0], [329.63, 3.0],
+          [392.00, 1.5], [440.00, 0.5], [392.00, 1.0], [329.63, 3.0],
+          [587.33, 2.0], [587.33, 1.0], [493.88, 3.0],
+          [523.25, 2.0], [523.25, 1.0], [392.00, 3.0],
+          [440.00, 2.0], [440.00, 1.0], [523.25, 1.5], [493.88, 0.5], [440.00, 1.0],
+          [392.00, 1.5], [440.00, 0.5], [392.00, 1.0], [329.63, 3.0]
+        ],
+        chords: [
+          [196.00, 246.94, 293.66], // G
+          [146.83, 220.00, 293.66], // D
+          [130.81, 196.00, 261.63], // C
+          [196.00, 246.94, 293.66]  // G
+        ],
+        init() {
+          if (CONFIG.CUSTOM_AUDIO_URL) {
+            if (!this.customAudio) {
+              this.customAudio = new Audio(CONFIG.CUSTOM_AUDIO_URL);
+              this.customAudio.loop = true;
+              this.customAudio.volume = 0.35;
+            }
+            return;
+          }
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            this.ctx = new AC();
+            this.master = this.ctx.createGain();
+            this.master.gain.value = 0.24;
+
+            // Procedural Impulse Response Reverb
+            const len = this.ctx.sampleRate * 2.1;
+            const impulse = this.ctx.createBuffer(2, len, this.ctx.sampleRate);
+            for (let ch = 0; ch < 2; ch++) {
+              const data = impulse.getChannelData(ch);
+              for (let i = 0; i < len; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+              }
+            }
+            this.reverb = this.ctx.createConvolver();
+            this.reverb.buffer = impulse;
+            const wet = this.ctx.createGain();
+            wet.gain.value = 0.42;
+
+            this.master.connect(this.ctx.destination);
+            this.master.connect(this.reverb);
+            this.reverb.connect(wet);
+            wet.connect(this.ctx.destination);
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        },
+        playMusicBoxNote(freq, durSec) {
+          if (!this.ctx || !this.master) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const ov = this.ctx.createOscillator();
+          const env = this.ctx.createGain();
+          const ovG = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          ov.type = 'triangle';
+          ov.frequency.setValueAtTime(freq * 2, now);
+          ovG.gain.value = 0.12;
+
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.exponentialRampToValueAtTime(0.36, now + 0.02);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + durSec + 0.7);
+
+          osc.connect(env);
+          ov.connect(ovG);
+          ovG.connect(env);
+          env.connect(this.master);
+
+          osc.start(now); ov.start(now);
+          osc.stop(now + durSec + 0.75); ov.stop(now + durSec + 0.75);
+        },
+        playPadChord(notes, durSec) {
+          if (!this.ctx || !this.master) return;
+          const now = this.ctx.currentTime;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 620;
+          filter.connect(this.master);
+
+          notes.forEach(f => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.065, now + 0.8);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+            osc.connect(g);
+            g.connect(filter);
+            osc.start(now);
+            osc.stop(now + durSec + 0.1);
+          });
+        },
+        scheduleNext() {
+          if (!this.playing) return;
+          const idx = this.step % this.melody.length;
+          const [freq, beats] = this.melody[idx];
+          const ms = beats * 430;
+          this.playMusicBoxNote(freq, ms / 1000);
+          if (idx % 4 === 0) {
+            this.playPadChord(this.chords[Math.floor(idx / 4) % this.chords.length], 3.4);
+          }
+          this.step++;
+          this.timer = setTimeout(() => this.scheduleNext(), ms);
+        },
+        sfxChime(freqs = [523.25, 659.25, 783.99], gap = 0.08) {
+          if (!this.playing || !this.ctx || !this.master) return;
+          freqs.forEach((f, i) => {
+            const now = this.ctx.currentTime + i * gap;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+            osc.connect(g);
+            g.connect(this.master);
+            osc.start(now);
+            osc.stop(now + 0.8);
+          });
+        },
+        start() {
+          this.init();
+          if (this.playing) return;
+          this.playing = true;
+          if (this.customAudio) this.customAudio.play().catch(() => {});
+          else this.scheduleNext();
+          this.updateHUD();
+        },
+        stop() {
+          this.playing = false;
+          clearTimeout(this.timer);
+          if (this.customAudio) this.customAudio.pause();
+          this.updateHUD();
+        },
+        toggle() { this.playing ? this.stop() : this.start(); },
+        updateHUD() {
+          const btn = document.getElementById('musicToggleBtn');
+          btn.classList.toggle('music-on', this.playing);
+          btn.setAttribute('aria-pressed', String(this.playing));
+          document.getElementById('musicLabel').textContent = this.playing ? 'Musik: On' : 'Musik: Off';
+        }
+      };
+
+      document.getElementById('musicToggleBtn').addEventListener('click', () => audioEngine.toggle());
+
+      /* ========================================================================
+         MULTI-LAYER CANVAS ENGINE (STARS, AURORA, SHOOTING STARS, SNOW, LANTERNS)
+         ======================================================================== */
+      const fxCanvas = document.getElementById('fx-canvas');
+      const fxCtx = fxCanvas.getContext('2d');
+      const bCanvas = document.getElementById('burst-canvas');
+      const bCtx = bCanvas.getContext('2d');
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = () => window.innerWidth < 680;
+
+      const snowLevels = [
+        { name: 'Sedang', d: 72, m: 36, speed: 1.0 },
+        { name: 'Badai Lembut', d: 128, m: 64, speed: 1.7 },
+        { name: 'Off', d: 0, m: 0, speed: 0 },
+        { name: 'Rendah', d: 30, m: 16, speed: 0.65 }
+      ];
+      let snowIdx = prefersReduced ? 2 : 0;
+
+      let stars = [];
+      let flakes = [];
+      let shootingStars = [];
+      let skyLanterns = [];
+      let burstParticles = [];
+      let rafId = null;
+      let tTime = 0;
+
+      const LANTERN_KEY = 'cg21_prayer_lanterns_v1';
+      function loadSavedLanterns() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(LANTERN_KEY) || '[]');
+          arr.slice(-5).forEach((text, i) => {
+            spawnLantern(text, 0.15 + Math.random() * 0.7, 0.25 + i * 0.14);
+          });
+        } catch (_) {}
+      }
+
+      function spawnLantern(text, xFrac = 0.2 + Math.random() * 0.6, yFrac = 0.92) {
+        skyLanterns.push({
+          text: String(text).slice(0, 32),
+          x: xFrac * window.innerWidth,
+          y: yFrac * window.innerHeight,
+          vy: 0.22 + Math.random() * 0.18,
+          wobble: Math.random() * Math.PI * 2,
+          scale: 0.8 + Math.random() * 0.35
+        });
+      }
+
+      function resizeAll() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        fxCanvas.width = w * dpr; fxCanvas.height = h * dpr;
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bCanvas.width = w * dpr; bCanvas.height = h * dpr;
+        bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        stars = Array.from({ length: isMobile() ? 42 : 76 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h * 0.62,
+          r: 0.6 + Math.random() * 1.5,
+          phase: Math.random() * Math.PI * 2
+        }));
+        rebuildFlakes();
+      }
+
+      function rebuildFlakes() {
+        const lvl = snowLevels[snowIdx];
+        const count = isMobile() ? lvl.m : lvl.d;
+        flakes = Array.from({ length: count }, (_, i) => {
+          const depth = i % 3; // 0 far, 1 mid, 2 close bokeh
+          return {
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: depth === 2 ? 3.2 + Math.random() * 2.4 : depth === 1 ? 1.8 + Math.random() * 1.2 : 0.9 + Math.random() * 0.8,
+            vy: (depth === 2 ? 1.05 : depth === 1 ? 0.65 : 0.35) * lvl.speed * (0.8 + Math.random() * 0.4),
+            vx: (Math.random() - 0.5) * 0.45,
+            a: depth === 2 ? 0.22 : depth === 1 ? 0.52 : 0.38,
+            wobble: Math.random() * Math.PI * 2
+          };
+        });
+      }
+
+      function spawnSparkleBurst(cx, cy, count = 52) {
+        const colors = ['#F3DC8A', '#D4AF37', '#FFFFFF', '#FFF1C2'];
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
+          const sp = 2.4 + Math.random() * 5.8;
+          burstParticles.push({
+            type: 'spark', x: cx, y: cy,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.1,
+            size: 2.5 + Math.random() * 3.5,
+            color: colors[i % colors.length],
+            life: 1, decay: 0.015 + Math.random() * 0.016
+          });
+        }
+      }
+
+      function spawnConfettiBurst(cx, cy, count = 88) {
+        const colors = ['#D4AF37', '#F3DC8A', '#8F2D3B', '#6B1D2A', '#FAF3E6'];
+        for (let i = 0; i < count; i++) {
+          const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.0;
+          const sp = 4.2 + Math.random() * 7.8;
+          burstParticles.push({
+            type: 'confetti', x: cx, y: cy,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+            w: 6 + Math.random() * 6, h: 4 + Math.random() * 4,
+            rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.24,
+            color: colors[i % colors.length],
+            life: 1, decay: 0.008 + Math.random() * 0.008
+          });
+        }
+      }
+
+      function renderLoop() {
+        if (document.hidden) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        tTime += 0.012;
+
+        fxCtx.clearRect(0, 0, w, h);
+
+        // 1. Subtle Emerald-Gold Aurora Ribbon
+        if (!prefersReduced) {
+          fxCtx.save();
+          const ag = fxCtx.createLinearGradient(0, 0, w, h * 0.45);
+          ag.addColorStop(0, 'rgba(18, 92, 68, 0.0)');
+          ag.addColorStop(0.35, 'rgba(42, 138, 102, 0.08)');
+          ag.addColorStop(0.65, 'rgba(212, 175, 55, 0.055)');
+          ag.addColorStop(1, 'rgba(18, 92, 68, 0.0)');
+          fxCtx.fillStyle = ag;
+          fxCtx.beginPath();
+          fxCtx.moveTo(0, h * 0.12);
+          for (let x = 0; x <= w; x += 60) {
+            fxCtx.lineTo(x, h * 0.16 + Math.sin(x * 0.004 + tTime) * 34);
+          }
+          fxCtx.lineTo(w, h * 0.36);
+          for (let x = w; x >= 0; x -= 60) {
+            fxCtx.lineTo(x, h * 0.28 + Math.cos(x * 0.0035 + tTime * 0.8) * 28);
+          }
+          fxCtx.closePath();
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        // 2. Twinkling Stars
+        for (const s of stars) {
+          const alpha = 0.28 + 0.55 * Math.abs(Math.sin(tTime * 1.4 + s.phase));
+          fxCtx.fillStyle = `rgba(243, 220, 138, ${alpha})`;
+          fxCtx.beginPath();
+          fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+
+        // 3. Occasional Shooting Star
+        if (!prefersReduced && Math.random() < 0.004 && shootingStars.length < 2) {
+          shootingStars.push({
+            x: Math.random() * w * 0.7,
+            y: Math.random() * h * 0.24,
+            vx: 6.5 + Math.random() * 3.5,
+            vy: 2.2 + Math.random() * 1.4,
+            life: 1
+          });
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const ss = shootingStars[i];
+          ss.x += ss.vx; ss.y += ss.vy; ss.life -= 0.018;
+          if (ss.life <= 0) { shootingStars.splice(i, 1); continue; }
+          const grad = fxCtx.createLinearGradient(ss.x, ss.y, ss.x - ss.vx * 12, ss.y - ss.vy * 12);
+          grad.addColorStop(0, `rgba(243, 220, 138, ${ss.life})`);
+          grad.addColorStop(1, 'rgba(243, 220, 138, 0)');
+          fxCtx.strokeStyle = grad;
+          fxCtx.lineWidth = 2;
+          fxCtx.beginPath();
+          fxCtx.moveTo(ss.x, ss.y);
+          fxCtx.lineTo(ss.x - ss.vx * 12, ss.y - ss.vy * 12);
+          fxCtx.stroke();
+        }
+
+        // 4. Floating Sky Lanterns (User Prayers)
+        for (let i = 0; i < skyLanterns.length; i++) {
+          const l = skyLanterns[i];
+          l.wobble += 0.015;
+          l.x += Math.sin(l.wobble) * 0.28;
+          l.y -= l.vy;
+          if (l.y < -60) { l.y = h + 40; l.x = (0.12 + Math.random() * 0.76) * w; }
+
+          const lg = fxCtx.createRadialGradient(l.x, l.y, 2, l.x, l.y, 24 * l.scale);
+          lg.addColorStop(0, 'rgba(255, 240, 180, 0.92)');
+          lg.addColorStop(0.5, 'rgba(212, 175, 55, 0.35)');
+          lg.addColorStop(1, 'rgba(212, 175, 55, 0)');
+          fxCtx.fillStyle = lg;
+          fxCtx.beginPath();
+          fxCtx.arc(l.x, l.y, 24 * l.scale, 0, Math.PI * 2);
+          fxCtx.fill();
+
+          fxCtx.fillStyle = '#F3DC8A';
+          fxCtx.fillRect(l.x - 5 * l.scale, l.y - 7 * l.scale, 10 * l.scale, 13 * l.scale);
+        }
+
+        // 5. 3-Depth Parallax Bokeh Snow
+        for (const f of flakes) {
+          f.wobble += 0.014;
+          f.x += f.vx + Math.sin(f.wobble) * 0.35;
+          f.y += f.vy;
+          if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
+          if (f.x > w + 8) f.x = -8;
+          if (f.x < -8) f.x = w + 8;
+          fxCtx.beginPath();
+          fxCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          fxCtx.fillStyle = `rgba(247, 241, 227, ${f.a})`;
+          fxCtx.fill();
+        }
+
+        // Foreground Burst Canvas (Sparkles & Confetti)
+        bCtx.clearRect(0, 0, w, h);
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.life -= p.decay;
+          if (p.life <= 0) { burstParticles.splice(i, 1); continue; }
+          p.x += p.vx; p.y += p.vy;
+          p.vy += p.type === 'confetti' ? 0.16 : 0.06;
+          bCtx.save();
+          bCtx.globalAlpha = Math.max(0, p.life);
+          bCtx.fillStyle = p.color;
+          if (p.type === 'spark') {
+            bCtx.beginPath();
+            bCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+            bCtx.fill();
+          } else {
+            bCtx.translate(p.x, p.y);
+            bCtx.rotate(p.rot);
+            p.rot += p.vrot;
+            bCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          bCtx.restore();
+        }
+
+        rafId = requestAnimationFrame(renderLoop);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelAnimationFrame(rafId);
+        else rafId = requestAnimationFrame(renderLoop);
+      });
+
+      window.addEventListener('resize', resizeAll);
+      resizeAll();
+      loadSavedLanterns();
+      renderLoop();
+
+      document.getElementById('snowToggleBtn').addEventListener('click', () => {
+        snowIdx = (snowIdx + 1) % snowLevels.length;
+        document.getElementById('snowLabel').textContent = `Salju: ${snowLevels[snowIdx].name}`;
+        rebuildFlakes();
+        showToast(`Intensitas salju: ${snowLevels[snowIdx].name}`);
+      });
+
+      /* Parallax & 3D Envelope Tilt */
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+      const envelope3d = document.getElementById('envelope3d');
+      window.addEventListener('pointermove', (e) => {
+        document.documentElement.style.setProperty('--pointer-x', `${(e.clientX / window.innerWidth) * 100}%`);
+        document.documentElement.style.setProperty('--pointer-y', `${(e.clientY / window.innerHeight) * 100}%`);
+        const dx = e.clientX - window.innerWidth / 2;
+        const dy = e.clientY - window.innerHeight / 2;
+        parallaxLayers.forEach(l => {
+          const d = parseFloat(l.dataset.depth || '0.03');
+          l.style.transform = `translate3d(${-dx * d}px, ${-dy * d * 0.6}px, 0)`;
+        });
+        if (currentStage === 2 && !envelope3d.classList.contains('opened')) {
+          const ry = Math.max(-10, Math.min(10, dx / 45));
+          const rx = Math.max(-8, Math.min(8, -dy / 45));
+          envelope3d.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        }
+      }, { passive: true });
+
+      /* ========================================================================
+         STAGE 0 — PRELOADER
+         ======================================================================== */
+      let prog = 0;
+      const pTimer = setInterval(() => {
+        prog = Math.min(100, prog + 10);
+        document.getElementById('preloaderBar').style.width = `${prog}%`;
+        if (prog >= 100) clearInterval(pTimer);
+      }, 85);
+
+      document.getElementById('enterNightBtn').addEventListener('click', () => {
+        audioEngine.start();
+        audioEngine.sfxChime([392, 493.88, 587.33, 783.99], 0.09);
+        goToStage(1);
+        setTimeout(() => document.getElementById('secretCodeInput').focus(), 420);
+      });
+
+      /* ========================================================================
+         STAGE 1 — PRIVATE LOGIN GATE
+         ======================================================================== */
+      const loginForm = document.getElementById('loginForm');
+      const codeInput = document.getElementById('secretCodeInput');
+      const loginError = document.getElementById('loginError');
+      const loginCard = document.getElementById('loginCard');
+
+      document.getElementById('togglePwBtn').addEventListener('click', () => {
+        codeInput.type = codeInput.type === 'password' ? 'text' : 'password';
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const raw = codeInput.value.trim().toLowerCase();
+        let matched = null;
+        if (CONFIG.USE_PLAIN_PASSWORD_MODE) {
+          matched = MEMBERS.find(m => m.password.toLowerCase() === raw);
+        } else {
+          const h = await window.generatePasswordHash(raw);
+          matched = MEMBERS.find(m => m.hash && m.hash === h);
+        }
+
+        if (!matched) {
+          loginError.textContent = 'Kode rahasia belum cocok nih, coba cek lagi ya!';
+          loginError.classList.add('show');
+          codeInput.classList.add('ice-error');
+          loginCard.classList.remove('shake');
+          void loginCard.offsetWidth;
+          loginCard.classList.add('shake');
+          navigator.vibrate?.([35, 30, 35]);
+          setTimeout(() => codeInput.classList.remove('ice-error'), 1200);
+          return;
+        }
+
+        loginError.classList.remove('show');
+        currentMember = matched;
+        document.getElementById('envelopeName').textContent = matched.name;
+        envelope3d.classList.remove('opened');
+        envelope3d.style.transform = '';
+        const seal = document.getElementById('waxSealBtn');
+        seal.classList.remove('cracking', 'cracked');
+        document.getElementById('sealHint').innerHTML = 'Ketuk segel lilin emas <strong>“CG 21”</strong> untuk membuka malam yang ditulis untukmu ✨';
+        audioEngine.sfxChime([523.25, 659.25], 0.08);
+        goToStage(2);
+      });
+
+      /* ========================================================================
+         STAGE 2 — 3D WAX-SEAL ENVELOPE UNVEIL
+         ======================================================================== */
+      document.getElementById('waxSealBtn').addEventListener('click', () => {
+        const seal = document.getElementById('waxSealBtn');
+        if (seal.classList.contains('cracked')) return;
+        navigator.vibrate?.([30, 40, 60]);
+        seal.classList.add('cracking');
+        audioEngine.sfxChime([783.99, 987.77, 1174.66], 0.06);
+
+        setTimeout(() => {
+          const rect = seal.getBoundingClientRect();
+          spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 56);
+          seal.classList.add('cracked');
+          envelope3d.style.transform = '';
+          envelope3d.classList.add('opened');
+          document.getElementById('sealHint').textContent = 'Membuka surat spesial untukmu...';
+        }, 220);
+
+        setTimeout(() => {
+          populateReader(currentMember);
+          goToStage(3);
+        }, 1450);
+      });
+
+      /* ========================================================================
+         STAGE 3 — 7-CHAPTER INTERACTIVE READER
+         ======================================================================== */
+      const slides = Array.from(document.querySelectorAll('.chapter-slide'));
+      const starDotsEl = document.getElementById('starDots');
+      const prevBtn = document.getElementById('prevChapterBtn');
+      const nextBtn = document.getElementById('nextChapterBtn');
+
+      function renderStarDots() {
+        starDotsEl.innerHTML = '';
+        for (let i = 0; i < 7; i++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'star-dot';
+          if (i === currentChapter) b.classList.add('active');
+          else if (visitedChapters.has(i)) b.classList.add('visited');
+          b.setAttribute('aria-label', `Bab ${i + 1}`);
+          b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.8L22 9.4l-5.6 4.8 1.8 7.3L12 17.6 5.8 21.5l1.8-7.3L2 9.4l7.4-.6L12 2z"/></svg>`;
+          b.addEventListener('click', () => {
+            if (visitedChapters.has(i) || Math.abs(i - currentChapter) === 1) goToChapter(i);
+          });
+          starDotsEl.appendChild(b);
+        }
+      }
+
+      function goToChapter(idx) {
+        if (idx < 0 || idx > 6) return;
+        currentChapter = idx;
+        visitedChapters.add(idx);
+        document.getElementById('chapterKicker').textContent = CHAPTER_META[idx].kicker;
+        document.getElementById('chapterTitle').textContent = CHAPTER_META[idx].title;
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        document.getElementById('chaptersViewport').scrollTop = 0;
+        prevBtn.disabled = idx === 0;
+        nextBtn.style.visibility = idx === 6 ? 'hidden' : 'visible';
+        document.body.classList.toggle('candle-room-lit', idx === 5 && candleLit);
+        audioEngine.sfxChime([440 + idx * 42], 0.05);
+        renderStarDots();
+      }
+
+      function populateReader(member) {
+        currentChapter = 0;
+        visitedChapters = new Set([0]);
+        timelineOpened = new Set();
+        cardsFlipped = new Set();
+        whisperUnlocked = false;
+        candleLit = false;
+        giftOpened = false;
+        document.body.classList.remove('candle-room-lit');
+
+        // Bab 1
+        const pSlot = document.getElementById('polaroidSlot');
+        const pImg = document.getElementById('polaroidImg');
+        if (member.photoUrl && member.photoUrl.trim()) {
+          pImg.src = member.photoUrl;
+          pSlot.hidden = false;
+        } else {
+          pSlot.hidden = true;
+          pImg.removeAttribute('src');
+        }
+        document.getElementById('badgesRow').innerHTML = member.badges.map(b => `<span class="gold-pill">✦ ${b}</span>`).join('');
+        document.getElementById('greetingText').textContent = member.opening;
+        document.getElementById('deepOpeningText').textContent = member.deepOpening;
+
+        // Bab 2: Timeline
+        const tlList = document.getElementById('timelineList');
+        document.getElementById('timelineProgress').textContent = '0 / 4 jejak dibuka';
+        tlList.innerHTML = member.timeline.map((t, i) => `
+          <div class="tl-node" data-idx="${i}">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <button type="button" class="tl-trigger">
+              <span><span class="tl-tag">${t.tag}</span>${t.title}</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <div class="tl-body">${t.desc}</div>
+          </div>
+        `).join('');
+        tlList.querySelectorAll('.tl-trigger').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const node = btn.closest('.tl-node');
+            const idx = node.dataset.idx;
+            node.classList.toggle('open');
+            timelineOpened.add(idx);
+            document.getElementById('timelineProgress').textContent = `${timelineOpened.size} / 4 jejak dibuka`;
+            audioEngine.sfxChime([523.25 + Number(idx) * 65], 0.04);
+          });
+        });
+
+        // Bab 3: 3D Flip Cards
+        const grid = document.getElementById('highlightsGrid');
+        document.getElementById('flipProgress').textContent = 'Ketuk ketiga kartu untuk membuka apresiasi 2026 (0/3)';
+        document.getElementById('allFlippedNote').classList.remove('show');
+        const icons = [
+          `<svg class="flip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+          `<svg class="flip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+          `<svg class="flip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
+        ];
+        grid.innerHTML = member.highlights.map((h, i) => `
+          <div class="flip-card" data-i="${i}" role="button" tabindex="0" aria-label="Buka kartu ${h.title}">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">${icons[i]}<h4>${h.title}</h4><span class="flip-tap-badge">Ketuk untuk balik</span></div>
+              <div class="flip-face flip-back"><p>${h.desc}</p></div>
+            </div>
+          </div>
+        `).join('');
+        grid.querySelectorAll('.flip-card').forEach(card => {
+          const toggle = () => {
+            card.classList.toggle('flipped');
+            cardsFlipped.add(card.dataset.i);
+            document.getElementById('flipProgress').textContent = `Ketuk ketiga kartu untuk membuka apresiasi 2026 (${cardsFlipped.size}/3)`;
+            if (cardsFlipped.size === 3) document.getElementById('allFlippedNote').classList.add('show');
+            audioEngine.sfxChime([659.25], 0.04);
+          };
+          card.addEventListener('click', toggle);
+          card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        });
+
+        // Bab 4: Hold-to-Reveal Whisper
+        const vault = document.getElementById('whisperVault');
+        vault.classList.remove('unlocked');
+        document.getElementById('holdProgressCircle').style.strokeDashoffset = '314';
+        document.getElementById('whisperMessage').textContent = `“${member.hiddenWhisper}”`;
+
+        // Bab 5: Verse + Devotional
+        document.getElementById('verseText').textContent = `“${member.verse.text}”`;
+        document.getElementById('verseRef').textContent = `— ${member.verse.ref} (TB)`;
+        document.getElementById('devotionalBox').textContent = member.devotionalNote;
+
+        // Bab 6: Candle & Prayers
+        document.getElementById('candleStage').classList.remove('lit');
+        document.getElementById('prayerHint').textContent = 'Ketuk sumbu lilin untuk menyalakan doa 2027 🕯️';
+        document.getElementById('prayerList').innerHTML = member.prayers.map(p => `<li class="prayer-item"><span style="color:var(--gold-bronze);font-weight:700;">✦</span><span>${p}</span></li>`).join('');
+
+        // Bab 7: Gift & Closing
+        document.getElementById('giftBoxBtn').classList.remove('opened');
+        document.getElementById('giftHint').textContent = 'Ketuk kado Natal untuk membuka penutup 🎁';
+        document.getElementById('closingReveal').classList.remove('show');
+        document.getElementById('closingNote').textContent = member.closingNote;
+        document.getElementById('signatureText').textContent = `${CONFIG.SENDER_NAME} • CG Youth 21`;
+
+        goToChapter(0);
+      }
+
+      prevBtn.addEventListener('click', () => goToChapter(currentChapter - 1));
+      nextBtn.addEventListener('click', () => goToChapter(currentChapter + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (currentStage !== 3) return;
+        if (e.key === 'ArrowRight') goToChapter(currentChapter + 1);
+        if (e.key === 'ArrowLeft') goToChapter(currentChapter - 1);
+      });
+
+      // Swipe support
+      let tx = 0;
+      const letterCard = document.getElementById('letterCard');
+      letterCard.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, { passive: true });
+      letterCard.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - tx;
+        if (Math.abs(dx) > 58) {
+          if (dx < 0 && currentChapter < 6) goToChapter(currentChapter + 1);
+          if (dx > 0 && currentChapter > 0) goToChapter(currentChapter - 1);
+        }
+      }, { passive: true });
+
+      // Hold-to-Reveal Warmth Lock (Bab 4)
+      const holdBtn = document.getElementById('holdSealBtn');
+      const holdCircle = document.getElementById('holdProgressCircle');
+      let holdTimer = null;
+      let holdPct = 0;
+
+      function unlockWhisper() {
+        if (whisperUnlocked) return;
+        whisperUnlocked = true;
+        document.getElementById('whisperVault').classList.add('unlocked');
+        navigator.vibrate?.([30, 20, 50]);
+        audioEngine.sfxChime([392, 493.88, 587.33, 783.99], 0.09);
+        const r = holdBtn.getBoundingClientRect();
+        spawnSparkleBurst(r.left + r.width / 2, r.top + r.height / 2, 34);
+      }
+
+      function startHold() {
+        if (whisperUnlocked) return;
+        if (prefersReduced) { unlockWhisper(); return; }
+        clearInterval(holdTimer);
+        holdTimer = setInterval(() => {
+          holdPct = Math.min(100, holdPct + 4);
+          holdCircle.style.strokeDashoffset = String(314 - (314 * holdPct) / 100);
+          if (holdPct >= 100) {
+            clearInterval(holdTimer);
+            unlockWhisper();
+          }
+        }, 42);
+      }
+
+      function cancelHold() {
+        clearInterval(holdTimer);
+        if (!whisperUnlocked && holdPct < 100) {
+          holdPct = 0;
+          holdCircle.style.strokeDashoffset = '314';
+        }
+      }
+
+      holdBtn.addEventListener('pointerdown', startHold);
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => holdBtn.addEventListener(ev, cancelHold));
+      holdBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); unlockWhisper(); } });
+
+      // Copy Verse
+      document.getElementById('copyVerseBtn').addEventListener('click', () => {
+        if (!currentMember) return;
+        copyTextSafe(`"${currentMember.verse.text}" — ${currentMember.verse.ref} (TB)`, 'Ayat berhasil disalin!');
+      });
+
+      // Download 1080x1350 PNG Story Card
+      document.getElementById('downloadVerseBtn').addEventListener('click', () => {
+        if (!currentMember) return;
+        const c = document.createElement('canvas');
+        c.width = 1080; c.height = 1350;
+        const g = c.getContext('2d');
+
+        const bg = g.createLinearGradient(0, 0, 0, 1350);
+        bg.addColorStop(0, '#04100C');
+        bg.addColorStop(0.5, '#0D2B22');
+        bg.addColorStop(1, '#071A14');
+        g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
+
+        const glow = g.createRadialGradient(540, 230, 40, 540, 230, 540);
+        glow.addColorStop(0, 'rgba(243,220,138,0.24)');
+        glow.addColorStop(1, 'transparent');
+        g.fillStyle = glow; g.fillRect(0, 0, 1080, 1350);
+
+        g.strokeStyle = 'rgba(212,175,55,0.85)'; g.lineWidth = 4; g.strokeRect(54, 54, 972, 1242);
+        g.strokeStyle = 'rgba(243,220,138,0.45)'; g.lineWidth = 1.5; g.strokeRect(74, 74, 932, 1202);
+
+        g.fillStyle = 'rgba(243,220,138,0.72)';
+        for (let i = 0; i < 42; i++) {
+          g.beginPath();
+          g.arc(95 + Math.random() * 890, 95 + Math.random() * 1160, 1.4 + Math.random() * 2.4, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        // Bethlehem Star
+        g.fillStyle = '#F3DC8A';
+        g.beginPath();
+        g.moveTo(540, 140); g.lineTo(552, 200); g.lineTo(612, 212);
+        g.lineTo(552, 224); g.lineTo(540, 284); g.lineTo(528, 224);
+        g.lineTo(468, 212); g.lineTo(528, 200);
+        g.closePath(); g.fill();
+
+        g.textAlign = 'center';
+        g.fillStyle = '#F3DC8A';
+        g.font = '600 28px "Plus Jakarta Sans", sans-serif';
+        g.fillText('CHRISTMAS 2026', 540, 345);
+
+        // Wrap Verse
+        function wrapText(text, maxWidth, font, startY, lineH, color) {
+          g.fillStyle = color;
+          g.font = font;
+          const words = text.split(' ');
+          const lines = [];
+          let line = '';
+          for (const w of words) {
+            const test = line ? line + ' ' + w : w;
+            if (g.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+            else line = test;
+          }
+          if (line) lines.push(line);
+          let y = startY;
+          lines.forEach(l => { g.fillText(l, 540, y); y += lineH; });
+          return y;
+        }
+
+        const afterVerseY = wrapText(`“${currentMember.verse.text}”`, 810, 'italic 42px "Playfair Display", Georgia, serif', 520, 64, '#F7F1E3');
+        g.fillStyle = '#D4AF37';
+        g.font = '700 30px "Plus Jakarta Sans", sans-serif';
+        g.fillText(`— ${currentMember.verse.ref} (TB)`, 540, afterVerseY + 26);
+
+        wrapText(currentMember.devotionalNote, 760, '400 24px "Plus Jakarta Sans", sans-serif', afterVerseY + 100, 38, 'rgba(247,241,227,0.82)');
+
+        g.fillStyle = '#F3DC8A';
+        g.font = '600 26px "Plus Jakarta Sans", sans-serif';
+        g.fillText(`Untuk ${currentMember.name} • Christmas 2026`, 540, 1155);
+        g.fillStyle = 'rgba(212,175,55,0.85)';
+        g.font = '700 24px "Plus Jakarta Sans", sans-serif';
+        g.fillText('CG Youth 21', 540, 1205);
+
+        const a = document.createElement('a');
+        a.download = `Ayat-Natal-${currentMember.id}-CG21.png`;
+        a.href = c.toDataURL('image/png');
+        a.click();
+        showToast('Kartu ayat PNG tersimpan!');
+      });
+
+      // Bab 6: Prayer Candle & Sky Lantern
+      document.getElementById('prayerCandleBtn').addEventListener('click', () => {
+        if (candleLit) return;
+        candleLit = true;
+        document.getElementById('candleStage').classList.add('lit');
+        document.body.classList.add('candle-room-lit');
+        document.getElementById('prayerHint').textContent = 'Lilin doa telah menyala hangat untuk 2027 ✨';
+        navigator.vibrate?.(25);
+        audioEngine.sfxChime([523.25, 659.25, 783.99], 0.12);
+        document.querySelectorAll('#prayerList .prayer-item').forEach((el, i) => {
+          setTimeout(() => el.classList.add('revealed'), 350 + i * 440);
+        });
+      });
+
+      document.getElementById('lanternForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('lanternInput');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        spawnLantern(txt);
+        try {
+          const prev = JSON.parse(localStorage.getItem(LANTERN_KEY) || '[]');
+          prev.push(txt);
+          localStorage.setItem(LANTERN_KEY, JSON.stringify(prev.slice(-10)));
+        } catch (_) {}
+        inp.value = '';
+        audioEngine.sfxChime([659.25, 987.77], 0.08);
+        showToast('Lentera doamu sedang mengapung ke langit malam ✨');
+      });
+
+      // Bab 7: Gift Box & Go to Finale
+      document.getElementById('giftBoxBtn').addEventListener('click', () => {
+        if (giftOpened) return;
+        giftOpened = true;
+        const btn = document.getElementById('giftBoxBtn');
+        btn.classList.add('opened');
+        document.getElementById('giftHint').textContent = 'Selamat Natal & Tahun Baru 2027! ✨';
+        const r = btn.getBoundingClientRect();
+        spawnConfettiBurst(r.left + r.width / 2, r.top + r.height / 2, 92);
+        navigator.vibrate?.([30, 20, 50]);
+        audioEngine.sfxChime([523.25, 659.25, 783.99, 1046.5], 0.09);
+        setTimeout(() => document.getElementById('closingReveal').classList.add('show'), 460);
+      });
+
+      document.getElementById('rereadBtn').addEventListener('click', () => goToChapter(0));
+      document.getElementById('toFinaleBtn').addEventListener('click', () => {
+        goToStage(4);
+        startCreditsMontage();
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        codeInput.value = '';
+        currentMember = null;
+        stopCreditsTimers();
+        goToStage(1);
+      });
+
+      /* ========================================================================
+         STAGE 4 — GRAND FINALE CREDITS & VIDEO RECAP PORTAL
+         ======================================================================== */
+      let creditTimer = null;
+      let creditIdx = 0;
+      let creditsPaused = false;
+
+      const creditLineEl = document.getElementById('creditLine');
+      const constellationSvg = document.getElementById('constellationSvg');
+      const creditsBox = document.getElementById('creditsBox');
+      const recapPortal = document.getElementById('recapPortal');
+
+      document.getElementById('recapDriveLink').href = CONFIG.RECAP_VIDEO_URL;
+
+      function stopCreditsTimers() {
+        clearTimeout(creditTimer);
+        creditTimer = null;
+      }
+
+      function renderConstellation() {
+        const coords = [
+          [55, 105], [130, 52], [210, 96], [285, 38], [360, 92], [435, 54], [505, 100]
+        ];
+        const g = document.getElementById('constellationNodes');
+        g.innerHTML = MEMBERS.map((m, i) => {
+          const [cx, cy] = coords[i];
+          const isMe = currentMember && currentMember.id === m.id;
+          const r = isMe ? 8.5 : 5;
+          const labelY = i % 2 === 0 ? cy + 24 : cy - 16;
+          return `
+            <g>
+              ${isMe ? `<circle cx="${cx}" cy="${cy}" r="18" fill="rgba(243,220,138,0.28)" />` : ''}
+              <circle cx="${cx}" cy="${cy}" r="${r}" fill="${isMe ? '#FFF6CC' : '#D4AF37'}" />
+              <text x="${cx}" y="${labelY}" text-anchor="middle" fill="${isMe ? '#FFF6CC' : 'rgba(247,241,227,0.78)'}" font-family="Plus Jakarta Sans, sans-serif" font-size="${isMe ? '13' : '11'}" font-weight="${isMe ? '700' : '500'}">${m.name}</text>
+            </g>
+          `;
+        }).join('');
+      }
+
+      function showRecapPortal() {
+        stopCreditsTimers();
+        creditsBox.style.display = 'none';
+        recapPortal.classList.add('show');
+        audioEngine.sfxChime([392, 493.88, 587.33, 783.99], 0.1);
+      }
+
+      function stepCredit() {
+        if (creditsPaused) return;
+        if (creditIdx < CREDIT_LINES.length) {
+          creditLineEl.classList.remove('visible');
+          setTimeout(() => {
+            creditLineEl.textContent = CREDIT_LINES[creditIdx];
+            creditLineEl.classList.add('visible');
+            creditIdx++;
+            creditTimer = setTimeout(stepCredit, 2600);
+          }, 380);
+        } else {
+          // Tampilkan Konstelasi 7 Bintang CG Youth 21
+          creditLineEl.textContent = 'CG Youth 21 • Selalu Satu Rumah di Dalam Kristus';
+          creditLineEl.classList.add('visible');
+          renderConstellation();
+          constellationSvg.classList.add('show');
+          creditTimer = setTimeout(showRecapPortal, 3400);
+        }
+      }
+
+      function startCreditsMontage() {
+        stopCreditsTimers();
+        creditIdx = 0;
+        creditsPaused = false;
+        document.getElementById('pauseCreditsBtn').textContent = 'Pause';
+        creditsBox.style.display = 'flex';
+        recapPortal.classList.remove('show');
+        constellationSvg.classList.remove('show');
+        creditLineEl.classList.remove('visible');
+        creditLineEl.textContent = '';
+        stepCredit();
+      }
+
+      document.getElementById('pauseCreditsBtn').addEventListener('click', (e) => {
+        creditsPaused = !creditsPaused;
+        e.currentTarget.textContent = creditsPaused ? 'Lanjut' : 'Pause';
+        if (!creditsPaused) stepCredit();
+      });
+
+      document.getElementById('skipCreditsBtn').addEventListener('click', showRecapPortal);
+      document.getElementById('replayCreditsBtn').addEventListener('click', startCreditsMontage);
+      document.getElementById('backToLetterBtn').addEventListener('click', () => {
+        stopCreditsTimers();
+        goToStage(3);
+        goToChapter(0);
+      });
+      document.getElementById('backToStartBtn').addEventListener('click', () => {
+        stopCreditsTimers();
+        goToStage(0);
+      });
+
+      document.getElementById('copyDriveBtn').addEventListener('click', () => {
+        copyTextSafe(CONFIG.RECAP_VIDEO_URL, 'Link folder Google Drive berhasil disalin!');
+      });
+    })();
+  </script>
+</body>
+</html>
